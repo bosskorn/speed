@@ -1,0 +1,246 @@
+[
+ {
+  "slug": "stationery",
+  "name": "เครื่องเขียน",
+  "children": [
+   {
+    "slug": "stationery/pen",
+    "name": "ปากกา"
+   },
+   {
+    "slug": "stationery/highlighter-pen-and-marker-pen",
+    "name": "ไฮไลท์ / มาร์คเกอร์"
+   },
+   {
+    "slug": "stationery/eraser-and-correction-product",
+    "name": "อุปกรณ์ลบคำผิด"
+   },
+   {
+    "slug": "stationery/pencil-and-mechanical-pencil",
+    "name": "ดินสอ / ดินสอกด"
+   },
+   {
+    "slug": "stationery/sharpener",
+    "name": "กบเหลาดินสอ"
+   },
+   {
+    "slug": "stationery/pencil-case",
+    "name": "กล่องดินสอ"
+   },
+   {
+    "slug": "stationery/ruler",
+    "name": "ไม้บรรทัด"
+   },
+   {
+    "slug": "stationery/other-stationery",
+    "name": "เครื่องเขียนอื่นๆ"
+   }
+  ]
+ },
+ {
+  "slug": "office-supplies",
+  "name": "อุปกรณ์สำนักงาน",
+  "children": [
+   {
+    "slug": "office-supplies/file",
+    "name": "แฟ้ม"
+   },
+   {
+    "slug": "office-supplies/document-case",
+    "name": "อุปกรณ์จัดเก็บ"
+   },
+   {
+    "slug": "office-supplies/adhesive-and-tape",
+    "name": "กาว / เทปกาว"
+   },
+   {
+    "slug": "office-supplies/cutting-and-punching-equipment",
+    "name": "อุปกรณ์ตัด / เจาะกระดาษ"
+   },
+   {
+    "slug": "office-supplies/stapler-and-paper-clip",
+    "name": "อุปกรณ์เย็บ / หนีบกระดาษ"
+   },
+   {
+    "slug": "office-supplies/note-paper-and-film-index",
+    "name": "กระดาษโน๊ต / ฟิล์มอินเด็กซ์"
+   },
+   {
+    "slug": "office-supplies/stamper-and-stamp-pad",
+    "name": "ตรายาง / แท่นประทับ"
+   },
+   {
+    "slug": "office-supplies/other-office-supplies",
+    "name": "อุปกรณ์สำนักงานอื่นๆ"
+   }
+  ]
+ },
+ {
+  "slug": "notebook-and-form",
+  "name": "สมุด / แบบฟอร์ม",
+  "children": [
+   {
+    "slug": "notebook-and-form/student-notebook",
+    "name": "สมุดนักเรียน"
+   },
+   {
+    "slug": "notebook-and-form/report-pad",
+    "name": "สมุดฉีก/สมุดรายงาน"
+   },
+   {
+    "slug": "notebook-and-form/account-book",
+    "name": "สมุดบัญชี"
+   },
+   {
+    "slug": "notebook-and-form/notebook",
+    "name": "สมุดบันทึก"
+   },
+   {
+    "slug": "notebook-and-form/business-form",
+    "name": "แบบฟอร์ม"
+   }
+  ]
+ },
+ {
+  "slug": "paper-and-sticker",
+  "name": "กระดาษ / สติ๊กเกอร์",
+  "children": [
+   {
+    "slug": "paper-and-sticker/paper",
+    "name": "กระดาษ"
+   },
+   {
+    "slug": "paper-and-sticker/packaging-and-packing-supplies",
+    "name": "ซอง / อุปกรณ์เพื่อการบรรจุ"
+   },
+   {
+    "slug": "paper-and-sticker/sticker",
+    "name": "สติ๊กเกอร์"
+   },
+   {
+    "slug": "paper-and-sticker/plastic-sheet",
+    "name": "แผ่นพลาสติก"
+   }
+  ]
+ },
+ {
+  "slug": "presentation-equipment",
+  "name": "อุปกรณ์ประชุมและนำเสนองาน",
+  "children": [
+   {
+    "slug": "presentation-equipment/board",
+    "name": "กระดานและบอร์ด"
+   }
+  ]
+ },
+ {
+  "slug": "art-supplies",
+  "name": "อุปกรณ์ศิลปะ",
+  "children": [
+   {
+    "slug": "art-supplies/drawing-tools",
+    "name": "อุปกรณ์วาดรูป"
+   },
+   {
+    "slug": "art-supplies/sketchbooks-and-drawing-pads",
+    "name": "กระดาษ / สมุดวาดรูป"
+   },
+   {
+    "slug": "art-supplies/other-art-supplies",
+    "name": "อุปกรณ์ศิลปะอื่นๆ"
+   }
+  ]
+ },
+ {
+  "slug": "color",
+  "name": "สี",
+  "children": [
+   {
+    "slug": "color/colored-pencils",
+    "name": "สีไม้"
+   },
+   {
+    "slug": "color/colored-crayon",
+    "name": "สีเทียน"
+   },
+   {
+    "slug": "color/magic-marker",
+    "name": "สีเมจิก"
+   },
+   {
+    "slug": "color/oil-pastel-colors",
+    "name": "สีชอล์คน้ำมัน"
+   },
+   {
+    "slug": "color/watercolor",
+    "name": "สีน้ำ"
+   },
+   {
+    "slug": "color/poster-color",
+    "name": "สีโปสเตอร์"
+   },
+   {
+    "slug": "color/acrylic-color",
+    "name": "สีอะคริลิค"
+   },
+   {
+    "slug": "color/oil-color",
+    "name": "สีน้ำมัน"
+   },
+   {
+    "slug": "color/mixed-media",
+    "name": "สื่อผสม"
+   },
+   {
+    "slug": "color/other-colors",
+    "name": "สีเบ็ดเตล็ด"
+   }
+  ]
+ },
+ {
+  "slug": "it-products",
+  "name": "สินค้าไอที / เครื่องใช้ไฟฟ้า",
+  "children": [
+   {
+    "slug": "it-products/computer",
+    "name": "สินค้าไอที"
+   },
+   {
+    "slug": "it-products/ink",
+    "name": "หมึก"
+   },
+   {
+    "slug": "it-products/electrical-device",
+    "name": "เครื่องใช้ไฟฟ้า"
+   },
+   {
+    "slug": "it-products/electronic-appliances",
+    "name": "อุปกรณ์อิเล็กทรอนิกส์"
+   },
+   {
+    "slug": "it-products/printer",
+    "name": "ปริ้นเตอร์"
+   }
+  ]
+ },
+ {
+  "slug": "furniture-and-decorative-products",
+  "name": "เฟอร์นิเจอร์ และของตกแต่ง",
+  "children": [
+   {
+    "slug": "furniture-and-decorative-products/office-furniture",
+    "name": "เฟอร์นิเจอร์สำนักงาน"
+   }
+  ]
+ },
+ {
+  "slug": "safety-mechanic-tools",
+  "name": "เครื่องมือช่าง",
+  "children": [
+   {
+    "slug": "safety-mechanic-tools/mechanic-tools",
+    "name": "เครื่องมือช่าง"
+   }
+  ]
+ }
+]
