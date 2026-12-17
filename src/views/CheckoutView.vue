@@ -59,9 +59,10 @@ const submit = async () => {
         <div v-for="l in cart.lines" :key="l.id" class="ln"><span>{{ l.name }} <span class="muted">× {{ l.qty }}</span></span><span>{{ baht(l.price * l.qty) }}</span></div>
         <el-divider />
         <div class="ln"><span>ค่าสินค้า</span><span>{{ baht(cart.subtotal) }}</span></div>
+        <div v-if="cart.discount" class="ln"><span>คูปอง {{ cart.coupon.code }}</span><span class="disc">-{{ baht(cart.discount) }}</span></div>
         <div class="ln"><span>ค่าจัดส่ง</span><span>{{ cart.shipping ? baht(cart.shipping) : 'ฟรี' }}</span></div>
         <div class="ln total"><span>ยอดรวม</span><span class="price">{{ baht(cart.total) }}</span></div>
-        <el-button type="primary" size="large" class="go" @click="submit">ยืนยันคำสั่งซื้อ</el-button>
+        <el-button size="large" round class="go btn-grad" @click="submit">ยืนยันคำสั่งซื้อ</el-button>
       </div>
     </el-col>
   </el-row>
@@ -70,5 +71,6 @@ const submit = async () => {
 <style scoped>
 .ln { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0; font-size: 14px; }
 .total { font-size: 18px; font-weight: 700; }
+.disc { color: var(--brand-2); font-weight: 600; }
 .go { width: 100%; margin-top: 10px; }
 </style>

@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
+    "@fontsource/noto-sans-thai": "^5.3.1",
+    "@fontsource/prompt": "^5.3.1",
     "element-plus": "^2.14.9",
     "pinia": "^4.1.1",
     "vue": "^3.5.47",

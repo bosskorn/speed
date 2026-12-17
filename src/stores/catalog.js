@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { sellPrice, discountPct } from '@/utils/format'
+import { sellPrice, discountPct, seeded, todaySeed } from '@/utils/format'
+import { brandOf, BRANDS } from '@/utils/brands'
 
 const base = import.meta.env.BASE_URL
 
@@ -24,6 +25,7 @@ export const useCatalog = defineStore('catalog', () => {
           const item = { ...x, price: sellPrice(x.price), oldPrice: sellPrice(x.oldPrice) }
           item.pct = discountPct(item)
           item.q = x.name.toLowerCase()
+          item.brand = brandOf(x.name)
           return item
         })
         categories.value = c
@@ -57,11 +59,32 @@ export const useCatalog = defineStore('catalog', () => {
     return m
   })
 
-  function search({ cat = '', sub = '', q = '', sale = false, min = null, max = null, sort = 'default' } = {}) {
+  const brandCount = computed(() => {
+    const m = new Map()
+    for (const p of raw.value) if (p.brand) m.set(p.brand, (m.get(p.brand) || 0) + 1)
+    return m
+  })
+  const brands = computed(() => BRANDS.filter((b) => brandCount.value.get(b.key)))
+
+  // ดีลวันนี้: สุ่มจากสินค้าลด 20% ขึ้นไป เปลี่ยนชุดทุกเที่ยงคืน
+  const deals = computed(() => {
+    const rnd = seeded(todaySeed())
+    const pool = raw.value.filter((p) => p.pct >= 20 && p.price >= 20)
+    const out = []
+    const used = new Set()
+    while (out.length < 12 && used.size < pool.length) {
+      const i = Math.floor(rnd() * pool.length)
+      if (!used.has(i)) { used.add(i); out.push(pool[i]) }
+    }
+    return out
+  })
+
+  function search({ cat = '', sub = '', q = '', brand = '', sale = false, min = null, max = null, sort = 'default' } = {}) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean)
     let list = raw.value.filter((p) => {
       if (cat && p.cat !== cat) return false
       if (sub && p.sub !== sub) return false
+      if (brand && p.brand !== brand) return false
       if (sale && !p.pct) return false
       if (min != null && p.price < min) return false
       if (max != null && p.price > max) return false
@@ -73,5 +96,5 @@ export const useCatalog = defineStore('catalog', () => {
     return list
   }
 
-  return { categories, meta, loaded, error, products, byId, catName, countBy, load, search }
+  return { categories, meta, loaded, error, products, byId, catName, countBy, brandCount, brands, deals, load, search }
 })

@@ -12,7 +12,7 @@ const clear = () => ElMessageBox.confirm('ล้างสินค้าทั�
 </script>
 
 <template>
-  <h2>ตะกร้าสินค้า</h2>
+  <h2 class="ttl">ตะกร้าสินค้า</h2>
   <el-empty v-if="!cart.lines.length" description="ยังไม่มีสินค้าในตะกร้า">
     <el-button type="primary" @click="router.push({ name: 'products' })">เลือกซื้อสินค้า</el-button>
   </el-empty>
@@ -42,18 +42,23 @@ const clear = () => ElMessageBox.confirm('ล้างสินค้าทั�
       <div class="card-white sum">
         <h3>สรุปคำสั่งซื้อ</h3>
         <div class="r"><span>สินค้า ({{ cart.count }} ชิ้น)</span><span>{{ baht(cart.subtotal) }}</span></div>
+        <div class="r"><span>คูปอง {{ cart.coupon ? cart.coupon.code : '' }}</span>
+          <span :class="{ disc: cart.discount }">{{ cart.discount ? `-${baht(cart.discount)}` : 'ยังไม่มี' }}</span></div>
+        <el-alert v-if="cart.nextCoupon" type="warning" :closable="false" class="hint"
+          :title="`ซื้อเพิ่มอีก ${baht(cart.nextCoupon.min - cart.subtotal)} ใช้คูปองลด ${baht(cart.nextCoupon.off)} ได้${cart.isClaimed(cart.nextCoupon.code) ? '' : ' (เก็บคูปองที่หน้าแรกก่อน)'}`" />
         <div class="r"><span>ค่าจัดส่ง</span><span>{{ cart.shipping ? baht(cart.shipping) : 'ฟรี' }}</span></div>
         <el-alert v-if="cart.shipping" type="info" :closable="false" show-icon
           :title="`ซื้อเพิ่มอีก ${baht(shop.freeShippingOver - cart.subtotal)} ส่งฟรี`" />
         <el-divider />
         <div class="r total"><span>ยอดรวม</span><span class="price">{{ baht(cart.total) }}</span></div>
-        <el-button type="primary" size="large" class="go" @click="router.push({ name: 'checkout' })">ดำเนินการสั่งซื้อ</el-button>
+        <el-button size="large" round class="go btn-grad" @click="router.push({ name: 'checkout' })">ดำเนินการสั่งซื้อ ({{ cart.count }})</el-button>
       </div>
     </el-col>
   </el-row>
 </template>
 
 <style scoped>
+.ttl { margin: 0 0 14px; }
 .item { display: flex; gap: 10px; align-items: center; }
 .item img { width: 56px; height: 56px; object-fit: contain; flex: none; }
 .item span { font-size: 14px; line-height: 1.4; }
@@ -61,5 +66,7 @@ const clear = () => ElMessageBox.confirm('ล้างสินค้าทั�
 .sum h3 { margin-top: 0; }
 .r { display: flex; justify-content: space-between; margin: 8px 0; }
 .total { font-size: 18px; font-weight: 700; }
+.disc { color: var(--brand-2); font-weight: 600; }
+.hint { margin: 6px 0; }
 .go { width: 100%; margin-top: 8px; }
 </style>

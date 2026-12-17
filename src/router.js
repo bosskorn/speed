@@ -11,5 +11,6 @@ export default createRouter({
     { path: '/order/:no', name: 'order', component: () => import('@/views/OrderView.vue'), props: true },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
-  scrollBehavior: (to, from, saved) => saved || (to.path === from.path ? false : { top: 0 }),
+  scrollBehavior: (to, from, saved) =>
+    saved || (to.hash ? { el: to.hash, top: 130, behavior: 'smooth' } : to.path === from.path ? false : { top: 0 }),
 })

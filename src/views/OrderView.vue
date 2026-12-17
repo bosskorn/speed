@@ -20,6 +20,7 @@ const text = computed(() => {
     `🧾 ออเดอร์ ${o.no}`,
     ...o.lines.map((l) => `• ${l.name} (${l.id}) × ${l.qty} = ${baht(l.price * l.qty)}`),
     `ค่าสินค้า ${baht(o.subtotal)} | ค่าส่ง ${o.shipping ? baht(o.shipping) : 'ฟรี'}`,
+    o.discount ? `คูปอง ${o.coupon.code} ลด ${baht(o.discount)}` : '',
     `ยอดรวม ${baht(o.total)}`,
     `ชำระเงิน: ${payLabel[c.payment]}`,
     `ชื่อ: ${c.name}${c.company ? ` (${c.company})` : ''}`,
