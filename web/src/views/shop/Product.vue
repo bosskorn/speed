@@ -17,6 +17,9 @@ const best = computed(() => p.value?.tiers[p.value.tiers.length - 1]);
 const maxQty = computed(() => Math.min(app.config.max_qty, p.value?.stock || 1));
 const shareUrl = computed(() => `${location.origin}/p/${p.value.slug}${app.ref ? `?ref=${app.ref}` : ''}`);
 const commission = computed(() => Math.floor((p.value.price * p.value.commission_rate) / 100));
+// ยิ่งซื้อยิ่งคุ้ม: บอกว่าซื้อเพิ่มอีกกี่หน่วยถึงส่งฟรี (ค่าส่งที่ประหยัดได้)
+const freeAt = computed(() => Math.ceil(app.config.free_shipping_over / p.value.price));
+const toFree = computed(() => freeAt.value - qty.value);
 function buy(mode) { router.push({ path: '/checkout', query: { p: p.value.slug, mode, qty: qty.value } }); }
 </script>
 
@@ -36,7 +39,7 @@ function buy(mode) { router.push({ path: '/checkout', query: { p: p.value.slug, 
               <el-tag v-if="p.flavor" round effect="plain" type="danger">{{ p.flavor }}</el-tag>
               <h1>{{ p.name }}</h1>
               <p class="muted">{{ p.tagline }}</p>
-              <div class="price"><span class="now">{{ baht(p.price) }}</span><span v-if="p.weight_g" class="muted"> / {{ p.weight_g }} กรัม</span></div>
+              <div class="price"><span class="now">{{ baht(p.price) }}</span><span class="muted"> / {{ p.unit }}<template v-if="p.weight_g"> · {{ p.weight_g }} กรัม</template></span></div>
             </div>
 
             <div class="card ladder">
@@ -47,12 +50,17 @@ function buy(mode) { router.push({ path: '/checkout', query: { p: p.value.slug, 
 
             <div class="buy">
               <div class="qty"><span>จำนวน</span><el-input-number v-model="qty" :min="1" :max="maxQty" size="large" /></div>
+              <div v-if="p.stock >= 1 && freeAt <= maxQty" class="nudge" :class="{ ok: toFree <= 0 }">
+                <template v-if="toFree <= 0">🚚 ส่งฟรี! ประหยัดค่าส่ง {{ baht(app.config.shipping_fee) }}</template>
+                <template v-else>🚚 ซื้อเพิ่มอีก <b>{{ toFree }} {{ p.unit }}</b> (รวม {{ freeAt }} {{ p.unit }}) ส่งฟรี ประหยัด {{ baht(app.config.shipping_fee) }}
+                  <el-button text type="primary" size="small" @click="qty = freeAt">เลือก {{ freeAt }} {{ p.unit }}</el-button></template>
+              </div>
               <div v-if="p.stock < 1"><el-button size="large" disabled round style="width: 100%">สินค้าหมดชั่วคราว</el-button></div>
               <div v-else class="btns">
                 <el-button type="primary" size="large" round @click="buy('start')">🔥 เปิดกลุ่ม · {{ baht(p.price * qty) }}</el-button>
                 <el-button size="large" round @click="buy('solo')">ซื้อเลย (ไม่เปิดกลุ่ม)</el-button>
               </div>
-              <div class="muted small">คงเหลือ {{ p.stock }} ชิ้น · ส่งฟรีเมื่อซื้อครบ {{ baht(app.config.free_shipping_over) }}</div>
+              <div class="muted small">คงเหลือ {{ p.stock }} {{ p.unit }} · ส่งฟรีเมื่อซื้อครบ {{ baht(app.config.free_shipping_over) }}</div>
             </div>
 
             <div v-if="data.open_groups.length" class="card">
@@ -66,7 +74,7 @@ function buy(mode) { router.push({ path: '/checkout', query: { p: p.value.slug, 
             <div v-if="p.description" class="card"><b>รายละเอียด</b><p class="muted" style="line-height: 1.7">{{ p.description }}</p></div>
 
             <div v-if="app.user?.is_affiliate" class="card aff">
-              <b>💸 แชร์ลิงก์สินค้านี้ รับค่าคอม ~{{ baht(commission) }} ต่อชิ้น ({{ p.commission_rate }}%)</b>
+              <b>💸 แชร์ลิงก์สินค้านี้ รับค่าคอม ~{{ baht(commission) }} ต่อ{{ p.unit }} ({{ p.commission_rate }}%)</b>
               <ShareBox :url="shareUrl" :text="`${p.name} จาก JSB Candy ซื้อกลุ่มยิ่งแชร์ยิ่งถูก`" title="ลิงก์นายหน้าของคุณ" />
             </div>
             <router-link v-else to="/affiliate" class="aff-cta">💸 แชร์สินค้านี้รับค่าคอมสูงสุด {{ p.commission_rate }}% — สมัครนายหน้าฟรี →</router-link>
@@ -78,6 +86,8 @@ function buy(mode) { router.push({ path: '/checkout', query: { p: p.value.slug, 
 </template>
 
 <style scoped>
+.nudge { background: var(--pink-soft); border-radius: 10px; padding: 8px 12px; font-size: 14px; margin-bottom: 10px; }
+.nudge.ok { background: #eef7f1; color: var(--ok); }
 .stage { border-radius: 32px; padding: 28px 36px; position: sticky; top: 84px; }
 h1 { margin: 8px 0 4px; font-size: 32px; font-weight: 800; letter-spacing: -.5px; }
 .now { font-size: 36px; font-weight: 800; color: var(--pink); }

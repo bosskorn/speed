@@ -18,6 +18,8 @@ export const SETTING_DEFAULTS = {
   withdraw_min: 10000,         // ถอนขั้นต่ำ (สตางค์)
   auto_payout: 0,              // 1 = โอนอัตโนมัติผ่าน payout provider
   max_qty: 20,
+  payment_fee_bp: 250,         // ค่าธรรมเนียมรับชำระ (เบสิสพอยท์: 250 = 2.5%)
+  min_profit: 2500,            // กำไรขั้นต่ำต่อออเดอร์ (สตางค์) — ต่ำกว่านี้ระบบไม่ให้บันทึกราคา
 };
 
 export const SHIP_SEQ = ['pickup_requested', 'picked_up', 'in_transit', 'out_for_delivery', 'delivered'];
@@ -49,6 +51,30 @@ export function validateTiers(raw) {
     if (i > 0 && (t[i].min <= t[i - 1].min || t[i].price > t[i - 1].price)) throw fail(400, 'จำนวนคนต้องเพิ่มขึ้น และราคาต้องไม่สูงขึ้น');
   }
   return t;
+}
+
+// ----- เศรษฐศาสตร์ต่อออเดอร์ (ใช้ทั้งกันขาดทุนและประเมินกำไร) -----
+// กำไร = ยอดรับ(สินค้า+ค่าส่งที่เก็บ) − ต้นทุน − ค่าคอม − ค่าธรรมเนียมรับเงิน − ค่าส่งจริง
+export function orderProfit({ unit, qty, cost, shipCost, rate, s }) {
+  const sub = unit * qty;
+  const ship = sub >= s.free_shipping_over ? 0 : s.shipping_fee;
+  const revenue = sub + ship;
+  const commission = Math.floor((sub * rate) / 100);
+  const payFee = Math.round((revenue * s.payment_fee_bp) / 10000);
+  const shipReal = shipCost * qty;
+  return { sub, ship, revenue, cost: cost * qty, commission, payFee, shipReal, profit: revenue - cost * qty - commission - payFee - shipReal };
+}
+// ตารางกำไรทุกขั้นราคากลุ่ม × จำนวนที่ซื้อ (กรณีแย่สุด: มีนายหน้ารับค่าคอมเต็ม)
+export function marginTable({ tiers, cost, shipCost, rate }, s, showQty = [1, 2, 3, 5]) {
+  const rows = []; let worst = null;
+  for (const t of tiers) {
+    for (let q = 1; q <= s.max_qty; q++) {
+      const e = orderProfit({ unit: t.price, qty: q, cost, shipCost, rate, s });
+      if (!worst || e.profit < worst.profit) worst = { people: t.min, qty: q, unit: t.price, ...e };
+      if (showQty.includes(q)) rows.push({ people: t.min, qty: q, unit: t.price, ...e });
+    }
+  }
+  return { rows, worst, ok: !!worst && worst.profit >= s.min_profit };
 }
 
 export function createServices(db, hub, env) {
@@ -100,8 +126,18 @@ export function createServices(db, hub, env) {
       id: p.id, slug: p.slug, name: p.name, tagline: p.tagline, description: p.description, flavor: p.flavor,
       weight_g: p.weight_g, price: p.price, tiers: parseTiers(p), stock: p.stock, active: !!p.active,
       color1: p.color1, color2: p.color2, shape: p.shape, commission_rate: p.commission_rate,
-      category: p.category, image: p.image, is_new: !!p.is_new, is_best: !!p.is_best, priced: p.price > 0,
+      category: p.category, image: p.image, is_new: !!p.is_new, is_best: !!p.is_best, priced: p.price > 0, unit: p.unit || 'ชิ้น',
     };
+  }
+  // มุมมองแอดมิน: เพิ่มต้นทุนและกำไร (ห้ามส่งให้หน้าร้านสาธารณะ)
+  function adminProductView(p) {
+    const v = productView(p);
+    v.cost = p.cost; v.ship_cost = p.ship_cost;
+    if (p.cost > 0 && p.price > 0) {
+      const m = marginTable({ tiers: v.tiers, cost: p.cost, shipCost: p.ship_cost, rate: p.commission_rate }, settings());
+      v.margin = { ok: m.ok, worst: m.worst && { people: m.worst.people, qty: m.worst.qty, profit: m.worst.profit } };
+    } else v.margin = null;
+    return v;
   }
 
   // ---------- groups ----------
@@ -220,9 +256,10 @@ export function createServices(db, hub, env) {
       else if (user.referred_by && user.referred_by !== user.id && q('SELECT 1 x FROM users WHERE id=? AND is_affiliate=1').get(user.referred_by)) refUser = user.referred_by;
       const orderNo = `JSB${bkkDay(t).slice(2).replace(/-/g, '')}-${rnd(5)}`;
       const r = q(`INSERT INTO orders(order_no,user_id,product_id,product_name,qty,unit_price,charged_subtotal,shipping_fee,total,status,group_id,group_mode,
-          ref_user_id,commission_rate,ship_name,ship_phone,ship_address,note,created_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+          ref_user_id,commission_rate,ship_name,ship_phone,ship_address,note,created_at,expires_at,unit_cost,ship_cost_est) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .run(orderNo, user.id, p.id, p.name, qty, unit, subtotal, shipping, subtotal + shipping, 'pending_payment', group ? group.id : null, mode,
-          refUser, refUser ? p.commission_rate : 0, input.ship_name, input.ship_phone, input.ship_address, input.note || null, t, t + s.pending_pay_minutes * 60e3);
+          refUser, refUser ? p.commission_rate : 0, input.ship_name, input.ship_phone, input.ship_address, input.note || null, t, t + s.pending_pay_minutes * 60e3,
+          p.cost, p.ship_cost * qty);
       q('UPDATE products SET stock=stock-? WHERE id=?').run(qty, p.id);
       return q('SELECT * FROM orders WHERE id=?').get(r.lastInsertRowid);
     });
@@ -450,13 +487,17 @@ export function createServices(db, hub, env) {
     const commAll = q(`SELECT COALESCE(SUM(amount),0) s FROM wallet_tx WHERE type IN ${COMM_TYPES}`).get().s;
     const wd = q("SELECT COUNT(*) c, COALESCE(SUM(net),0) s FROM withdrawals WHERE status='pending'").get();
     const owed = q("SELECT COALESCE(SUM(b),0) s FROM (SELECT SUM(amount) b FROM wallet_tx GROUP BY user_id HAVING SUM(amount)>0)").get().s;
+    const s = settings();
+    const profitSql = `SELECT COUNT(*) c, COALESCE(SUM((total-refunded_total) - unit_cost*qty - commission_amount - CAST(ROUND((total-refunded_total)*${s.payment_fee_bp}/10000.0) AS INTEGER) - ship_cost_est),0) p
+      FROM orders WHERE payment_status='paid' AND status!='cancelled' AND unit_cost>0 AND strftime('%Y-%m', paid_at/1000,'unixepoch','+7 hours')=?`;
+    const profitMonth = q(profitSql).get(month);
     const toShip = q("SELECT COUNT(*) c FROM orders WHERE status IN ('paid','packed')").get().c;
     const series = q("SELECT strftime('%Y-%m-%d', paid_at/1000,'unixepoch','+7 hours') d, COUNT(*) c, SUM(total-refunded_total) s FROM orders WHERE payment_status='paid' AND paid_at>=? GROUP BY d").all(t - 14 * 86400e3);
     const byDay = Object.fromEntries(series.map((r) => [r.d, r]));
     const days = [];
     for (let i = 13; i >= 0; i--) { const d = bkkDay(t - i * 86400e3); days.push({ day: d, orders: byDay[d]?.c || 0, revenue: byDay[d]?.s || 0 }); }
     return {
-      today: { orders: paidToday.c, revenue: paidToday.s }, month: { orders: paidMonth.c, revenue: paidMonth.s, commission: comm },
+      today: { orders: paidToday.c, revenue: paidToday.s }, month: { orders: paidMonth.c, revenue: paidMonth.s, commission: comm, profit: profitMonth.p, profit_orders: profitMonth.c },
       commission_all: commAll, to_ship: toShip, pending_withdrawals: { count: wd.c, net: wd.s }, wallet_liability: owed,
       users: q("SELECT COUNT(*) c FROM users WHERE role='customer'").get().c, affiliates: q('SELECT COUNT(*) c FROM users WHERE is_affiliate=1').get().c,
       low_stock: q('SELECT id,name,stock FROM products WHERE active=1 AND stock<=30 ORDER BY stock').all(),
@@ -467,7 +508,7 @@ export function createServices(db, hub, env) {
   }
 
   return {
-    q, now, run, flush, emit, settings, saveSettings, addTx, balance, productView, groupView, expireStale,
+    q, now, run, flush, emit, settings, saveSettings, adminProductView, addTx, balance, productView, groupView, expireStale,
     orderView, createOrder, markPaid, cancelOrder, createShipment, applyShipmentEvent, advanceDemoShipment, simulateAll,
     requestWithdrawal, autoPayout, markWithdrawalPaid, rejectWithdrawal, makeAffiliate, trackClick, affiliateStats,
     commissionReport, adminSummary, rebalanceGroup,

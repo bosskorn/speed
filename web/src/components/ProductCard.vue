@@ -19,7 +19,7 @@ const best = computed(() => props.p.tiers[props.p.tiers.length - 1]);
       <div class="prices">
         <span class="now">{{ baht(best.price) }}</span>
         <span class="was">{{ baht(p.price) }}</span>
-        <span v-if="p.weight_g" class="unit">/ {{ p.weight_g }}g</span>
+        <span class="unit">/ {{ p.unit }}<template v-if="p.weight_g"> · {{ p.weight_g }}g</template></span>
       </div>
       <div class="hint">ซื้อกลุ่ม {{ best.min }} คน</div>
       <el-tag v-if="p.stock < 1" type="info" size="small">หมดชั่วคราว</el-tag>

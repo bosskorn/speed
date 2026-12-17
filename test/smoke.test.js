@@ -172,7 +172,8 @@ test('นำเข้าสินค้าจากเว็บทางกา�
   assert.equal(importCatalog(app.db).added, 0); // รันซ้ำไม่ซ้ำซ้อน
   assert.equal((await new Client().get('/api/products')).data.length, 6); // ยังเห็นเฉพาะตัวอย่าง
   const list = (await ctx.admin.get('/api/admin/products')).data;
-  const draft = list.find((p) => p.slug.startsWith('jsb-')); assert.equal(draft.priced, false); assert.ok(draft.image); assert.ok(['lollipop', 'candy', 'sour-candy'].includes(draft.category));
+  const bomb = list.find((p) => p.slug === 'jsb-14708065'); assert.equal(bomb.priced, true); assert.equal(bomb.active, false); assert.equal(bomb.cost, 55000); assert.equal(bomb.margin.ok, true);
+  const draft = list.find((p) => p.slug.startsWith('jsb-') && !p.priced); assert.equal(draft.priced, false); assert.ok(draft.image); assert.ok(['lollipop', 'candy', 'sour-candy'].includes(draft.category));
   assert.equal((await new Client().get(`/api/products/${draft.slug}`)).status, 404);
   // เปิดขายโดยยังไม่ใส่ราคาไม่ได้
   assert.equal((await ctx.admin.put(`/api/admin/products/${draft.id}`, { ...draft, active: true, weight_g: 100, tiers: [{ min: 1, price: 0 }] })).status, 400);
@@ -180,4 +181,30 @@ test('นำเข้าสินค้าจากเว็บทางกา�
   const ok = await ctx.admin.put(`/api/admin/products/${draft.id}`, { ...draft, active: true, weight_g: 100, stock: 10, tiers: [{ min: 1, price: 5000 }, { min: 5, price: 4000 }] });
   assert.equal(ok.status, 200); assert.equal(ok.data.priced, true);
   assert.equal((await new Client().get('/api/products')).data.length, 7);
+});
+
+test('กันขาดทุน: ระบุต้นทุนแล้วราคา/ค่าคอม/ส่งฟรีที่ทำให้กำไรต่ำกว่าเกณฑ์ถูกปฏิเสธ + ไม่รั่วต้นทุนให้สาธารณะ', async () => {
+  const bomb = (await ctx.admin.get('/api/admin/products')).data.find((p) => p.slug === 'jsb-14708065');
+  const save = (patch) => ctx.admin.put(`/api/admin/products/${bomb.id}`, { ...bomb, stock: 50, tiers: bomb.tiers, ...patch });
+  // ค่าคอม 10% ที่ราคา 700-670 → ขาดทุน
+  const bad = await save({ commission_rate: 10 }); assert.equal(bad.status, 400); assert.match(bad.data.error, /เสี่ยงขาดทุน/);
+  // ขั้นลดลึก 600 → ขาดทุน
+  assert.equal((await save({ tiers: [{ min: 1, price: 70000 }, { min: 10, price: 60000 }] })).status, 400);
+  // ส่งฟรีทุกออเดอร์ (เกณฑ์ ฿299) ทำให้ลัง 700 ที่ขั้นลึกขาดทุน
+  await ctx.admin.put('/api/admin/settings', { free_shipping_over: 29900 });
+  assert.equal((await save({})).status, 400);
+  await ctx.admin.put('/api/admin/settings', { free_shipping_over: 200000 });
+  const ok = await save({ active: true }); assert.equal(ok.status, 200); assert.equal(ok.data.margin.ok, true);
+  // พรีวิวกำไร
+  const pv = (await ctx.admin.post('/api/admin/products/margin', { tiers: bomb.tiers, cost: 55000, ship_cost: 6000, commission_rate: 5 })).data;
+  assert.ok(pv.worst.profit >= pv.min_profit); assert.ok(pv.rows.length > 0);
+  // หน้าร้านสาธารณะต้องไม่เห็นต้นทุน
+  const pub = (await new Client().get('/api/products/jsb-14708065')).data.product;
+  assert.equal(pub.cost, undefined); assert.equal(pub.ship_cost, undefined); assert.equal(pub.margin, undefined); assert.equal(pub.unit, 'ลัง');
+  // สั่งซื้อ 1 ลัง: เก็บ snapshot ต้นทุน → สรุปกำไรเดือนนี้เห็นกำไรประมาณการ
+  const u = await register('ลูกค้า ลัง', '0831110000');
+  const o = (await u.post('/api/orders', { product_id: bomb.id, qty: 1, mode: 'solo', ...addr })).data; assert.equal(o.total, 70000 + 4000);
+  await u.post(`/api/orders/${o.order_no}/demo-pay`);
+  const sum = (await ctx.admin.get('/api/admin/summary')).data;
+  assert.ok(sum.month.profit_orders >= 1 && sum.month.profit > 0);
 });

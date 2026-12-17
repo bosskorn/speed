@@ -64,7 +64,7 @@ const label = (s) => app.config.ship_labels[s] || (s === 'packed' ? 'โรง�
           <div class="stack">
             <div class="card">
               <b>{{ o.product_name }}</b> × {{ o.qty }}
-              <div class="line"><span>ราคาต่อชิ้น</span><span>{{ baht(o.unit_price) }}</span></div>
+              <div class="line"><span>ราคาต่อหน่วย</span><span>{{ baht(o.unit_price) }}</span></div>
               <div class="line"><span>ค่าส่ง</span><span>{{ o.shipping_fee ? baht(o.shipping_fee) : 'ฟรี' }}</span></div>
               <div v-if="o.refunded_total" class="line"><span>คืนส่วนต่างกลุ่ม</span><span class="money-up">-{{ baht(o.refunded_total) }}</span></div>
               <div class="line tot"><span>ยอดสุทธิ</span><span>{{ baht(o.net_paid) }}</span></div>

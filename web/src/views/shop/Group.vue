@@ -32,7 +32,7 @@ function join() { router.push({ path: '/checkout', query: { p: g.value.product.s
         <div class="info">
           <el-tag :type="open ? 'success' : 'info'" round effect="dark">{{ open ? 'กลุ่มกำลังเปิด' : 'กลุ่มปิดแล้ว' }}</el-tag>
           <h1>{{ g.product.name }}</h1>
-          <div class="big"><span class="p">{{ baht(g.price_now) }}</span><span class="muted"> /ชิ้น · ลด {{ pct(g.product.price, g.price_now) }}%</span></div>
+          <div class="big"><span class="p">{{ baht(g.price_now) }}</span><span class="muted"> /{{ g.product.unit }} · ลด {{ pct(g.product.price, g.price_now) }}%</span></div>
           <div class="who"><b>{{ g.size }}</b> คนในกลุ่ม<span v-if="open"> · เหลือเวลา <Countdown :until="g.expires_at" /></span></div>
           <el-progress :percentage="progress" :stroke-width="14" :show-text="false" color="#d6245c" />
           <p v-if="g.next_tier && open" class="need">อีก <b>{{ g.next_tier.need }}</b> คน ราคาลดเหลือ <b>{{ baht(g.next_tier.price) }}</b></p>
@@ -47,7 +47,7 @@ function join() { router.push({ path: '/checkout', query: { p: g.value.product.s
           <div class="card cta">
             <template v-if="open">
               <h3>เข้าร่วมกลุ่มนี้</h3>
-              <p class="muted">คุณจะจ่ายที่ {{ baht(nextPrice) }}/ชิ้น และได้รับเงินส่วนต่างคืนเข้ากระเป๋าอัตโนมัติเมื่อราคากลุ่มลดลง</p>
+              <p class="muted">คุณจะจ่ายที่ {{ baht(nextPrice) }}/{{ g.product.unit }} และได้รับเงินส่วนต่างคืนเข้ากระเป๋าอัตโนมัติเมื่อราคากลุ่มลดลง</p>
               <el-button type="primary" size="large" round style="width: 100%; height: 48px" @click="join">เข้าร่วมกลุ่ม</el-button>
             </template>
             <template v-else>

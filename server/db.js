@@ -139,10 +139,20 @@ const SEED_PRODUCTS = [
 ];
 
 // เพิ่มคอลัมน์ให้ฐานข้อมูลเดิม (idempotent)
-const PRODUCT_COLS = { category: "TEXT", image: "TEXT", source_url: "TEXT", is_new: "INTEGER NOT NULL DEFAULT 0", is_best: "INTEGER NOT NULL DEFAULT 0" };
+const ADD_COLS = {
+  products: {
+    category: 'TEXT', image: 'TEXT', source_url: 'TEXT', is_new: 'INTEGER NOT NULL DEFAULT 0', is_best: 'INTEGER NOT NULL DEFAULT 0',
+    cost: 'INTEGER NOT NULL DEFAULT 0',       // ต้นทุนต่อหน่วย (สตางค์) 0 = ยังไม่ระบุ → ไม่เช็กกำไร
+    ship_cost: 'INTEGER NOT NULL DEFAULT 0',  // ค่าส่งจริงโดยประมาณต่อหน่วย (สตางค์)
+    unit: "TEXT NOT NULL DEFAULT 'ชิ้น'",
+  },
+  orders: { unit_cost: 'INTEGER NOT NULL DEFAULT 0', ship_cost_est: 'INTEGER NOT NULL DEFAULT 0' }, // snapshot สำหรับคำนวณกำไรจริง
+};
 function migrate(db) {
-  const have = new Set(db.prepare('PRAGMA table_info(products)').all().map((c) => c.name));
-  for (const [col, def] of Object.entries(PRODUCT_COLS)) if (!have.has(col)) db.exec(`ALTER TABLE products ADD COLUMN ${col} ${def}`);
+  for (const [table, cols] of Object.entries(ADD_COLS)) {
+    const have = new Set(db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name));
+    for (const [col, def] of Object.entries(cols)) if (!have.has(col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${def}`);
+  }
 }
 
 export function openDb(file) {

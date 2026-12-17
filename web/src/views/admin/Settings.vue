@@ -5,12 +5,12 @@ import { get, put } from '../../api.js';
 import { useApp } from '../../stores/app.js';
 const app = useApp();
 const f = ref(null); const busy = ref(false);
-onMounted(async () => { const s = await get('/admin/settings'); f.value = { ...s, shipping_fee: s.shipping_fee / 100, free_shipping_over: s.free_shipping_over / 100, withdraw_fee: s.withdraw_fee / 100, withdraw_min: s.withdraw_min / 100, auto_payout: !!s.auto_payout }; });
+onMounted(async () => { const s = await get('/admin/settings'); f.value = { ...s, shipping_fee: s.shipping_fee / 100, free_shipping_over: s.free_shipping_over / 100, withdraw_fee: s.withdraw_fee / 100, withdraw_min: s.withdraw_min / 100, auto_payout: !!s.auto_payout, payment_fee_pct: s.payment_fee_bp / 100, min_profit: s.min_profit / 100 }; });
 async function save() {
   busy.value = true;
   try {
     const c = (v) => Math.round(v * 100);
-    await put('/admin/settings', { ...f.value, shipping_fee: c(f.value.shipping_fee), free_shipping_over: c(f.value.free_shipping_over), withdraw_fee: c(f.value.withdraw_fee), withdraw_min: c(f.value.withdraw_min), auto_payout: f.value.auto_payout ? 1 : 0 });
+    await put('/admin/settings', { ...f.value, shipping_fee: c(f.value.shipping_fee), free_shipping_over: c(f.value.free_shipping_over), withdraw_fee: c(f.value.withdraw_fee), withdraw_min: c(f.value.withdraw_min), auto_payout: f.value.auto_payout ? 1 : 0, payment_fee_bp: Math.round(f.value.payment_fee_pct * 100), min_profit: c(f.value.min_profit) });
     ElMessage.success('บันทึกแล้ว'); app.config = await get('/config');
   } catch (e) { ElMessage.error(e.message); } finally { busy.value = false; }
 }
@@ -29,6 +29,11 @@ async function save() {
       <el-row :gutter="12">
         <el-col :xs="24" :sm="12"><el-form-item label="ค่าส่ง (บาท)"><el-input-number v-model="f.shipping_fee" :min="0" style="width: 100%" /></el-form-item></el-col>
         <el-col :xs="24" :sm="12"><el-form-item label="ส่งฟรีเมื่อยอดสินค้าถึง (บาท)"><el-input-number v-model="f.free_shipping_over" :min="0" style="width: 100%" /></el-form-item></el-col>
+      </el-row>
+      <h3>กันขาดทุน</h3>
+      <el-row :gutter="12">
+        <el-col :xs="24" :sm="12"><el-form-item label="ค่าธรรมเนียมรับชำระเงิน (% ของยอด)"><el-input-number v-model="f.payment_fee_pct" :min="0" :max="10" :step="0.1" :precision="2" style="width: 100%" /></el-form-item></el-col>
+        <el-col :xs="24" :sm="12"><el-form-item label="กำไรขั้นต่ำต่อออเดอร์ (บาท) — ต่ำกว่านี้ระบบไม่ให้บันทึกราคา"><el-input-number v-model="f.min_profit" :min="0" style="width: 100%" /></el-form-item></el-col>
       </el-row>
       <h3>กลุ่มซื้อ</h3>
       <el-row :gutter="12">

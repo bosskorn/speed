@@ -14,6 +14,7 @@ const max = computed(() => Math.max(1, ...s.value.days.map((d) => d.revenue)));
 const cards = computed(() => s.value && [
   { l: 'ออเดอร์วันนี้', v: num(s.value.today.orders), sub: baht(s.value.today.revenue), c: 'var(--ink)' },
   { l: 'ยอดขายเดือนนี้', v: baht(s.value.month.revenue), sub: `${num(s.value.month.orders)} ออเดอร์`, c: 'var(--ink)' },
+  { l: 'กำไรเดือนนี้ (ประมาณการ)', v: baht(s.value.month.profit), sub: `จาก ${num(s.value.month.profit_orders)} ออเดอร์ที่ใส่ต้นทุนแล้ว`, c: s.value.month.profit < 0 ? 'var(--bad)' : 'var(--ok)' },
   { l: 'ต้องแพ็ก/ส่ง', v: num(s.value.to_ship), sub: 'ออเดอร์ที่ชำระแล้ว', c: 'var(--pink)', to: '/admin/orders' },
   { l: 'ค่าคอมที่ต้องจ่ายเดือนนี้', v: baht(s.value.month.commission), sub: `สะสมทั้งหมด ${baht(s.value.commission_all)}`, c: 'var(--pink)', to: '/admin/commissions' },
   { l: 'คำขอถอนรอโอน', v: num(s.value.pending_withdrawals.count), sub: baht(s.value.pending_withdrawals.net), c: 'var(--pink)', to: '/admin/withdrawals' },
@@ -25,7 +26,7 @@ const cards = computed(() => s.value && [
   <el-skeleton v-if="!s" :rows="8" animated />
   <div v-else>
     <el-row :gutter="12">
-      <el-col v-for="c in cards" :key="c.l" :xs="12" :sm="8" :lg="4" style="margin-bottom: 12px">
+      <el-col v-for="c in cards" :key="c.l" :xs="12" :sm="8" :lg="3" style="margin-bottom: 12px">
         <el-card shadow="never" class="stat" :class="{ link: c.to }" @click="c.to && router.push(c.to)">
           <div class="l">{{ c.l }}</div><div class="v" :style="{ color: c.c }">{{ c.v }}</div><div class="sub">{{ c.sub }}</div>
         </el-card>

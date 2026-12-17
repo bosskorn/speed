@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { Router, fail, hashPassword, verifyPassword, rateLimit, str, THAI_PHONE, NO_RESPONSE, maskName } from './lib.js';
-import { validateTiers, SHIP_LABEL, parseTiers, bkkMonth } from './services.js';
+import { validateTiers, SHIP_LABEL, parseTiers, bkkMonth, marginTable } from './services.js';
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const SHAPES = ['pouch', 'jar', 'wrap', 'box'];
@@ -205,7 +205,8 @@ export function buildRouter(S, hub, env) {
     return S.orderView(S.q('SELECT * FROM orders WHERE id=?').get(o.id), { admin: true, events: true });
   }, A);
 
-  function productInput(b, existing) {
+  const PRODUCT_FIELDS = ['slug', 'name', 'flavor', 'tagline', 'description', 'weight_g', 'price', 'tiers', 'stock', 'active', 'color1', 'color2', 'shape', 'commission_rate', 'sort', 'category', 'cost', 'ship_cost', 'unit'];
+  function productInput(b) {
     const tiers = validateTiers(b.tiers);
     const rate = Number(b.commission_rate);
     if (!Number.isFinite(rate) || rate < 0 || rate > 50) throw fail(400, 'ค่าคอมต้องอยู่ระหว่าง 0–50%');
@@ -217,15 +218,37 @@ export function buildRouter(S, hub, env) {
     const stock = Number(b.stock), weight = Number(b.weight_g);
     if (!Number.isInteger(stock) || stock < 0) throw fail(400, 'สต็อกไม่ถูกต้อง');
     if (!Number.isInteger(weight) || weight < 1) throw fail(400, 'น้ำหนักไม่ถูกต้อง');
-    return [slug, str(b.name, { min: 2, max: 100, name: 'ชื่อสินค้า' }), str(b.flavor, { max: 60 }), str(b.tagline, { max: 120 }), str(b.description, { max: 2000 }),
-      weight, tiers[0].price, JSON.stringify(tiers), stock, b.active === false || b.active === 0 ? 0 : 1, b.color1, b.color2, b.shape, rate, Number(b.sort) || 0, category];
+    const cost = Number(b.cost || 0), shipCost = Number(b.ship_cost || 0);
+    if (!Number.isInteger(cost) || cost < 0 || !Number.isInteger(shipCost) || shipCost < 0) throw fail(400, 'ต้นทุนหรือค่าส่งไม่ถูกต้อง');
+    // กันขาดทุน: ถ้าระบุต้นทุน ทุกขั้นราคา × ทุกจำนวนที่ซื้อได้ ต้องเหลือกำไรไม่ต่ำกว่าเกณฑ์
+    if (cost > 0) {
+      const s = S.settings();
+      const m = marginTable({ tiers, cost, shipCost, rate }, s);
+      if (!m.ok) {
+        const w = m.worst;
+        throw fail(400, `ราคานี้เสี่ยงขาดทุน: ขั้น ${w.people} คน ซื้อ ${w.qty} ${str(b.unit, { max: 10 }) || 'ชิ้น'} เหลือกำไร ${(w.profit / 100).toFixed(2)} บาท/ออเดอร์ (ขั้นต่ำที่ตั้งไว้ ${(s.min_profit / 100).toFixed(2)} บาท) — ลดค่าคอม ปรับขั้นราคา หรือปรับเกณฑ์ส่งฟรี`);
+      }
+    }
+    return {
+      slug, name: str(b.name, { min: 2, max: 100, name: 'ชื่อสินค้า' }), flavor: str(b.flavor, { max: 60 }), tagline: str(b.tagline, { max: 120 }), description: str(b.description, { max: 2000 }),
+      weight_g: weight, price: tiers[0].price, tiers: JSON.stringify(tiers), stock, active: b.active === false || b.active === 0 ? 0 : 1, color1: b.color1, color2: b.color2, shape: b.shape,
+      commission_rate: rate, sort: Number(b.sort) || 0, category, cost, ship_cost: shipCost, unit: str(b.unit, { max: 10 }) || 'ชิ้น',
+    };
   }
-  r.get('/api/admin/products', () => S.q('SELECT * FROM products ORDER BY sort,id').all().map(S.productView), A);
+  r.get('/api/admin/products', () => S.q('SELECT * FROM products ORDER BY sort,id').all().map(S.adminProductView), A);
+  // พรีวิวกำไรตามราคาที่กำลังแก้ (ใช้สูตรเดียวกับตัวกันขาดทุน)
+  r.post('/api/admin/products/margin', ({ body }) => {
+    const tiers = validateTiers(body.tiers);
+    const s = S.settings();
+    const m = marginTable({ tiers, cost: Number(body.cost) || 0, shipCost: Number(body.ship_cost) || 0, rate: Number(body.commission_rate) || 0 }, s, [1, 2, 3, 5]);
+    return { ...m, min_profit: s.min_profit, free_shipping_over: s.free_shipping_over, shipping_fee: s.shipping_fee, payment_fee_bp: s.payment_fee_bp };
+  }, A);
   r.post('/api/admin/products', ({ body }) => {
     const v = productInput(body);
     try {
-      const id = S.q(`INSERT INTO products(slug,name,flavor,tagline,description,weight_g,price,tiers,stock,active,color1,color2,shape,commission_rate,sort,category,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(...v, Date.now()).lastInsertRowid;
-      return S.productView(S.q('SELECT * FROM products WHERE id=?').get(id));
+      const cols = PRODUCT_FIELDS;
+      const id = S.q(`INSERT INTO products(${cols.join(',')},created_at) VALUES(${cols.map(() => '?').join(',')},?)`).run(...cols.map((c) => v[c]), Date.now()).lastInsertRowid;
+      return S.adminProductView(S.q('SELECT * FROM products WHERE id=?').get(id));
     } catch (e) { if (/UNIQUE/.test(e.message)) throw fail(409, 'slug นี้ถูกใช้แล้ว'); throw e; }
   }, A);
   r.put('/api/admin/products/:id', ({ params, body }) => {
@@ -233,9 +256,9 @@ export function buildRouter(S, hub, env) {
     if (!p) throw fail(404, 'ไม่พบสินค้า');
     const v = productInput(body);
     try {
-      S.q(`UPDATE products SET slug=?,name=?,flavor=?,tagline=?,description=?,weight_g=?,price=?,tiers=?,stock=?,active=?,color1=?,color2=?,shape=?,commission_rate=?,sort=?,category=? WHERE id=?`).run(...v, p.id);
+      S.q(`UPDATE products SET ${PRODUCT_FIELDS.map((c) => `${c}=?`).join(',')} WHERE id=?`).run(...PRODUCT_FIELDS.map((c) => v[c]), p.id);
     } catch (e) { if (/UNIQUE/.test(e.message)) throw fail(409, 'slug นี้ถูกใช้แล้ว'); throw e; }
-    return S.productView(S.q('SELECT * FROM products WHERE id=?').get(p.id));
+    return S.adminProductView(S.q('SELECT * FROM products WHERE id=?').get(p.id));
   }, A);
 
   r.get('/api/admin/affiliates', () => S.q(`SELECT u.id,u.name,u.phone,u.ref_code,u.created_at FROM users u WHERE u.is_affiliate=1 ORDER BY u.id DESC`).all().map((u) => {
