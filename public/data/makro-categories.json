@@ -1,0 +1,175 @@
+[
+ {
+  "slug": "mk-household-supplies",
+  "name": "ของใช้ในบ้าน",
+  "source": "makro",
+  "children": [
+   {
+    "slug": "mk-household-supplies/garbage-bags",
+    "name": "ถุงขยะ"
+   },
+   {
+    "slug": "mk-household-supplies/all-purpose-cleaners",
+    "name": "ผลิตภัณฑ์ทำความสะอาดอเนกประสงค์"
+   },
+   {
+    "slug": "mk-household-supplies/dish-detergent-soap",
+    "name": "สบู่และน้ำยาล้างจาน"
+   },
+   {
+    "slug": "mk-household-supplies/bathroom-cleaners",
+    "name": "ผลิตภัณฑ์ทำความสะอาดห้องน้ำ"
+   },
+   {
+    "slug": "mk-household-supplies/floor-cleaners",
+    "name": "ผลิตภัณฑ์ทำความสะอาดพื้น"
+   },
+   {
+    "slug": "mk-household-supplies/mops",
+    "name": "ไม้ม็อบหรือไม้ถูพื้น"
+   },
+   {
+    "slug": "mk-household-supplies/household-cleaning-supplies",
+    "name": "ผลิตภัณฑ์ทำความสะอาด"
+   },
+   {
+    "slug": "mk-household-supplies/household-paper-products",
+    "name": "ผลิตภัณฑ์กระดาษ"
+   },
+   {
+    "slug": "mk-household-supplies/laundry-supplies",
+    "name": "ผลิตภัณฑ์สำหรับซักผ้า"
+   },
+   {
+    "slug": "mk-household-supplies/household-fragrance",
+    "name": "ผลิตภัณฑ์ปรับอากาศ"
+   },
+   {
+    "slug": "mk-household-supplies/moisture-absorbers",
+    "name": "สารดูดความชื้น"
+   },
+   {
+    "slug": "mk-household-supplies/pest-control",
+    "name": "ผลิตภัณฑ์ควบคุมแมลงและสัตว์"
+   },
+   {
+    "slug": "mk-household-supplies/hardware-accessories",
+    "name": "อะไหล่ฮาร์ดแวร์"
+   },
+   {
+    "slug": "mk-household-supplies/hardware-glue-adhesives",
+    "name": "กาว"
+   },
+   {
+    "slug": "mk-household-supplies/hardware-pumps",
+    "name": "ปั๊มหรือเครื่องสูบน้ำ"
+   },
+   {
+    "slug": "mk-household-supplies/lubricants",
+    "name": "น้ำมันหล่อลื่น"
+   },
+   {
+    "slug": "mk-household-supplies/plumbing",
+    "name": "งานประปา"
+   },
+   {
+    "slug": "mk-household-supplies/tools",
+    "name": "เครื่องมือ"
+   },
+   {
+    "slug": "mk-household-supplies/utility-carts",
+    "name": "รถเข็นอเนกประสงค์"
+   },
+   {
+    "slug": "mk-household-supplies/vehicle-care-and-hardware",
+    "name": "อุปกรณ์เสริมสำหรับรถยนต์"
+   }
+  ]
+ },
+ {
+  "slug": "mk-kitchen-dining",
+  "name": "ของใช้ในครัว",
+  "source": "makro",
+  "children": [
+   {
+    "slug": "mk-kitchen-dining/barware",
+    "name": "อุปกรณ์และเครื่องใช้ในบาร์"
+   },
+   {
+    "slug": "mk-kitchen-dining/cooking-heating-fuels",
+    "name": "เชื้อเพลิงสำหรับทำอาหาร"
+   },
+   {
+    "slug": "mk-kitchen-dining/cookware-bakeware",
+    "name": "เครื่องครัวและอุปกรณ์เบเกอรี่"
+   },
+   {
+    "slug": "mk-kitchen-dining/food-beverage-carriers",
+    "name": "อุปกรณ์บรรจุอาหาร"
+   },
+   {
+    "slug": "mk-kitchen-dining/food-storage",
+    "name": "อุปกรณ์สำหรับจัดเก็บอาหาร"
+   },
+   {
+    "slug": "mk-kitchen-dining/kitchen-appliance-accessories",
+    "name": "อุปกรณ์เสริมสำหรับใช้งานในครัว"
+   },
+   {
+    "slug": "mk-kitchen-dining/kitchen-appliances",
+    "name": "เครื่องใช้ไฟฟ้าภายในครัว"
+   },
+   {
+    "slug": "mk-kitchen-dining/kitchen-organizers",
+    "name": "อุปกรณ์จัดระเบียบภายในครัว"
+   },
+   {
+    "slug": "mk-kitchen-dining/kitchen-tools-utensils",
+    "name": "เครื่องมือและอุปกรณ์ในครัว"
+   },
+   {
+    "slug": "mk-kitchen-dining/tableware",
+    "name": "เครื่องใช้บนโต๊ะอาหาร"
+   }
+  ]
+ },
+ {
+  "slug": "mk-office-supplies",
+  "name": "ของใช้ออฟฟิศทั่วไป",
+  "source": "makro",
+  "children": [
+   {
+    "slug": "mk-office-supplies/it-and-gadget",
+    "name": "อุปกรณ์ไอทีและแกดเจ็ต"
+   },
+   {
+    "slug": "mk-office-supplies/batteries",
+    "name": "ถ่าน"
+   },
+   {
+    "slug": "mk-office-supplies/calculators",
+    "name": "เครื่องคิดเลข"
+   },
+   {
+    "slug": "mk-office-supplies/filing-organization",
+    "name": "อุปกรณ์จัดระเบียบเอกสาร"
+   },
+   {
+    "slug": "mk-office-supplies/general-office-supplies",
+    "name": "อุปกรณ์สำนักงานทั่วไป"
+   },
+   {
+    "slug": "mk-office-supplies/labels-tags",
+    "name": "ป้ายและแท็ก"
+   },
+   {
+    "slug": "mk-office-supplies/paper-products",
+    "name": "ผลิตภัณฑ์เกี่ยวกับกระดาษ"
+   },
+   {
+    "slug": "mk-office-supplies/writing-drawing-instrument-accessories",
+    "name": "อุปกรณ์เครื่องเขียนและวาดรูป"
+   }
+  ]
+ }
+]

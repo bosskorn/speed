@@ -5,7 +5,6 @@ import { ShoppingCart, CircleCheck, ChatDotRound } from '@element-plus/icons-vue
 import { useCatalog } from '@/stores/catalog'
 import { useCart } from '@/stores/cart'
 import { shop } from '@/config/shop'
-import { brandByKey } from '@/utils/brands'
 import ProductCard from '@/components/ProductCard.vue'
 import PriceTag from '@/components/PriceTag.vue'
 
@@ -21,7 +20,7 @@ const imgIdx = ref(0)
 watch(() => props.id, () => { qty.value = 1; imgIdx.value = 0 })
 
 const images = computed(() => (p.value?.images?.length ? p.value.images : [p.value?.image]).filter(Boolean))
-const brand = computed(() => brandByKey[p.value?.brand])
+const brand = computed(() => catalog.brandInfo(p.value?.brand))
 const related = computed(() =>
   p.value ? catalog.search({ cat: p.value.cat, sub: p.value.sub }).filter((x) => x.id !== p.value.id).slice(0, 10) : [])
 const sameBrand = computed(() =>

@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "scrape": "node scripts/scrape.mjs",
-    "scrape:test": "node scripts/scrape.mjs --limit-pages 1"
+    "scrape:test": "node scripts/scrape.mjs --limit-pages 1",
+    "scrape:makro": "node scripts/scrape-makro.mjs",
+    "price:makro": "node scripts/publish-makro.mjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",

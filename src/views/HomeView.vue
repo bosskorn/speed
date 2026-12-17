@@ -201,8 +201,8 @@ const hoverCat = computed(() => catalog.categories.find((c) => c.slug === hover.
 <style scoped>
 /* ---------- hero ---------- */
 .hero { display: grid; grid-template-columns: 220px 1fr 250px; gap: 12px; height: 420px; position: relative; }
-.catnav { background: #fff; border-radius: 0 0 var(--radius) var(--radius); padding: 6px 0; margin-top: -16px; position: relative; z-index: 5; }
-.ci { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 40.5px; font-size: 14px; color: #333; }
+.catnav { background: #fff; border-radius: 0 0 var(--radius) var(--radius); padding: 6px 0; margin-top: -16px; position: relative; z-index: 5; display: flex; flex-direction: column; }
+.ci { display: flex; align-items: center; gap: 10px; padding: 0 16px; flex: 1; min-height: 0; font-size: 14px; color: #333; }
 .ci .cn { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ci .arr { color: #ccc; font-size: 12px; }
 .ci:hover, .ci.on { background: #fff3ec; color: var(--brand); }

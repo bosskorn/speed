@@ -1,11 +1,12 @@
 <script setup>
 import { ShoppingCart } from '@element-plus/icons-vue'
 import { useCart } from '@/stores/cart'
-import { brandByKey } from '@/utils/brands'
+import { useCatalog } from '@/stores/catalog'
 import PriceTag from './PriceTag.vue'
 
 const props = defineProps({ p: { type: Object, required: true } })
 const cart = useCart()
+const catalog = useCatalog()
 const add = () => {
   cart.add(props.p)
   ElMessage.success({ message: 'เพิ่มลงตะกร้าแล้ว', duration: 1200 })
@@ -20,7 +21,7 @@ const add = () => {
     </router-link>
     <div class="info">
       <router-link :to="{ name: 'product', params: { id: p.id } }" class="name" :title="p.name">
-        <span v-if="p.brand" class="tag-mini solid brand">{{ brandByKey[p.brand].name }}</span>{{ p.name }}
+        <span v-if="p.brand" class="tag-mini solid brand">{{ catalog.brandInfo(p.brand)?.name }}</span>{{ p.name }}
       </router-link>
       <div class="tags">
         <span v-if="p.oldPrice" class="tag-mini">ประหยัด ฿{{ (p.oldPrice - p.price).toLocaleString('th-TH') }}</span>

@@ -3,7 +3,6 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useCatalog } from '@/stores/catalog'
 import { shop } from '@/config/shop'
-import { brandByKey } from '@/utils/brands'
 import ProductCard from '@/components/ProductCard.vue'
 
 const catalog = useCatalog()
@@ -38,7 +37,7 @@ const subOpts = computed(() => {
 const brandOpts = computed(() => {
   const m = new Map()
   for (const p of catalog.search({ ...q.value, brand: '' })) if (p.brand) m.set(p.brand, (m.get(p.brand) || 0) + 1)
-  return [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ v: k, n: brandByKey[k].name, k: n }))
+  return [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ v: k, n: catalog.brandInfo(k)?.name || k, k: n }))
 })
 const priceOpts = [[0, 50], [50, 100], [100, 300], [300, 1000], [1000, null]]
 const minIn = ref(null); const maxIn = ref(null)
@@ -50,7 +49,7 @@ const sorts = [
 ]
 const title = computed(() =>
   q.value.q ? `ผลการค้นหา “${q.value.q}”`
-  : q.value.brand ? `แบรนด์ ${brandByKey[q.value.brand]?.name || ''}`
+  : q.value.brand ? `แบรนด์ ${catalog.brandInfo(q.value.brand)?.name || ''}`
   : q.value.sale ? 'สินค้าลดแรง'
   : q.value.sub ? catalog.catName.get(`${q.value.cat}/${q.value.sub}`)
   : q.value.cat ? catalog.catName.get(q.value.cat) : 'สินค้าทั้งหมด')

@@ -7,6 +7,17 @@ export const shop = {
   // ราคาขาย = ราคาจากผู้จัดจำหน่าย × (1 + markupPercent/100)  (ปัดเป็นจำนวนเต็ม)
   markupPercent: 0,
 
+  // สินค้าจากแม็คโคร: ราคาขาย = ราคาแม็คโคร (ต้นทุน) × (1 + makroMarkupPercent/100) แล้วปัดลงท้าย 4/9
+  // ⚠️ ค่าตัวอย่าง — ตั้งให้ครอบคลุมค่าส่ง/ค่าแพ็ค/ค่าธรรมเนียม แล้วรัน npm run price:makro
+  makroMarkupPercent: 15,
+
+  // ลำดับหมวดบนเมนูและหน้าแรก
+  categoryOrder: [
+    'stationery', 'office-supplies', 'mk-household-supplies', 'mk-kitchen-dining', 'notebook-and-form',
+    'paper-and-sticker', 'mk-office-supplies', 'color', 'art-supplies', 'it-products',
+    'furniture-and-decorative-products', 'presentation-equipment', 'safety-mechanic-tools',
+  ],
+
   shippingFee: 50,
   freeShippingOver: 500,
 
