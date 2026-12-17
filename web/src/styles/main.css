@@ -1,0 +1,36 @@
+:root {
+  --ink: #1b1035; --muted: #6b6785; --pink: #ff3d81; --grape: #7c3aed; --lemon: #ffd23f; --mint: #2ee6a6; --sky: #38bdf8;
+  --bg: #fff8fc; --line: #f1e8f7; --line-strong: #e3d3f1;
+  --el-color-primary: #ff3d81; --el-color-primary-light-3: #ff77a9; --el-color-primary-light-5: #ff9ec1; --el-color-primary-light-7: #ffc5d9;
+  --el-color-primary-light-8: #ffd8e5; --el-color-primary-light-9: #ffecf2; --el-color-primary-dark-2: #cc3167;
+  --el-font-family: 'Prompt', 'Noto Sans Thai', 'Sarabun', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --el-border-radius-base: 12px; --el-text-color-primary: #1b1035;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--el-font-family); -webkit-text-size-adjust: 100%; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 44px 0; }
+.section-title { font-size: 28px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.3px; }
+.section-sub { color: var(--muted); margin: 0 0 24px; }
+.grad-text { background: linear-gradient(90deg, var(--pink), var(--grape)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 22px; }
+.el-button { font-family: inherit; font-weight: 600; }
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link):not(.is-disabled) { background: linear-gradient(90deg, #ff3d81, #ff6a4d); border: none; }
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link):not(.is-disabled):hover, .el-button--primary:not(.is-plain):not(.is-text):not(.is-link):not(.is-disabled):focus { background: linear-gradient(90deg, #ff5a94, #ff805f); }
+.btn-grape.el-button { background: linear-gradient(90deg, #7c3aed, #a855f7); color: #fff; border: none; }
+.money-up { color: #12b886; font-weight: 700; }
+.money-down { color: #e03131; font-weight: 700; }
+.muted { color: var(--muted); }
+.page-pad { padding-top: 24px; padding-bottom: 40px; }
+.page-title { font-size: 26px; font-weight: 800; margin: 0 0 16px; }
+.stack > * + * { margin-top: 16px; }
+@media (max-width: 640px) {
+  .container { padding: 0 14px; }
+  .section { padding: 28px 0; }
+  .section-title { font-size: 22px; }
+  .page-title { font-size: 22px; }
+  .card { padding: 16px; border-radius: 20px; }
+  .el-message-box { width: 92% !important; }
+}

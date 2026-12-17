@@ -1,0 +1,17 @@
+{
+  "name": "jsb-candy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JSB Candy — ร้านลูกอมแบบซื้อกลุ่ม ยิ่งแชร์ยิ่งถูก + ระบบนายหน้า + กระเป๋าเงิน + หลังบ้าน",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "dev": "DEMO_MODE=1 node --no-warnings --watch server/index.js",
+    "test": "node --no-warnings test/smoke.test.js",
+    "build": "cd web && npm install && npm run build",
+    "setup": "npm run build"
+  }
+}

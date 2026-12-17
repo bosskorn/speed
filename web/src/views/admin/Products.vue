@@ -1,0 +1,67 @@
+<script setup>
+import { ref, onMounted } from 'vue';
+import { ElMessage } from 'element-plus';
+import { get, post, put } from '../../api.js';
+import { baht } from '../../utils.js';
+import CandyArt from '../../components/CandyArt.vue';
+
+const rows = ref([]); const dlg = ref(false); const busy = ref(false); const f = ref(null); const editing = ref(null);
+const load = async () => { rows.value = await get('/admin/products'); };
+onMounted(load);
+const blank = () => ({ slug: '', name: '', tagline: '', flavor: '', description: '', weight_g: 100, stock: 100, active: true, color1: '#ff3d81', color2: '#7c3aed', shape: 'pouch', commission_rate: 10, sort: rows.value.length, tiers: [{ min: 1, price: 59 }, { min: 3, price: 52 }, { min: 5, price: 45 }, { min: 10, price: 39 }] });
+function edit(p) { editing.value = p?.id || null; f.value = p ? { ...p, tiers: p.tiers.map((t) => ({ min: t.min, price: t.price / 100 })) } : blank(); dlg.value = true; }
+const addTier = () => { const l = f.value.tiers[f.value.tiers.length - 1]; f.value.tiers.push({ min: l.min + 5, price: Math.max(1, l.price - 5) }); };
+async function save() {
+  busy.value = true;
+  try {
+    const body = { ...f.value, tiers: f.value.tiers.map((t) => ({ min: t.min, price: Math.round(t.price * 100) })) };
+    editing.value ? await put(`/admin/products/${editing.value}`, body) : await post('/admin/products', body);
+    dlg.value = false; ElMessage.success('บันทึกแล้ว'); load();
+  } catch (e) { ElMessage.error(e.message); } finally { busy.value = false; }
+}
+async function toggle(p) { try { await put(`/admin/products/${p.id}`, { ...p, active: !p.active }); load(); } catch (e) { ElMessage.error(e.message); } }
+</script>
+
+<template>
+  <div>
+    <div style="display: flex; justify-content: space-between; margin-bottom: 12px"><span class="muted">ตั้งขั้นราคากลุ่ม (จำนวนคน → ราคา/ชิ้น) และค่าคอมต่อสินค้า</span><el-button type="primary" @click="edit(null)">+ เพิ่มสินค้า</el-button></div>
+    <el-card shadow="never">
+      <el-table :data="rows" empty-text="ยังไม่มีสินค้า">
+        <el-table-column width="70"><template #default="{ row }"><div style="width: 48px"><CandyArt :color1="row.color1" :color2="row.color2" :shape="row.shape" :seed="row.slug" /></div></template></el-table-column>
+        <el-table-column label="สินค้า" min-width="200"><template #default="{ row }"><b>{{ row.name }}</b><div class="muted" style="font-size: 12px">{{ row.slug }} · {{ row.weight_g }}g</div></template></el-table-column>
+        <el-table-column label="ขั้นราคากลุ่ม" min-width="260"><template #default="{ row }"><el-tag v-for="t in row.tiers" :key="t.min" size="small" effect="plain" style="margin: 2px">{{ t.min }}+ คน {{ baht(t.price) }}</el-tag></template></el-table-column>
+        <el-table-column label="ค่าคอม" width="90"><template #default="{ row }">{{ row.commission_rate }}%</template></el-table-column>
+        <el-table-column label="สต็อก" width="90"><template #default="{ row }"><el-tag :type="row.stock < 30 ? 'danger' : 'success'" size="small">{{ row.stock }}</el-tag></template></el-table-column>
+        <el-table-column label="แสดง" width="80"><template #default="{ row }"><el-switch :model-value="row.active" @change="toggle(row)" /></template></el-table-column>
+        <el-table-column width="90"><template #default="{ row }"><el-button size="small" @click="edit(row)">แก้ไข</el-button></template></el-table-column>
+      </el-table>
+    </el-card>
+
+    <el-dialog v-model="dlg" :title="editing ? 'แก้ไขสินค้า' : 'เพิ่มสินค้า'" width="min(760px, 96vw)" top="4vh">
+      <el-form v-if="f" :model="f" label-position="top">
+        <el-row :gutter="12">
+          <el-col :xs="24" :sm="14"><el-form-item label="ชื่อสินค้า"><el-input v-model="f.name" /></el-form-item></el-col>
+          <el-col :xs="24" :sm="10"><el-form-item label="slug (a-z 0-9 -)"><el-input v-model="f.slug" :disabled="!!editing" /></el-form-item></el-col>
+          <el-col :xs="24" :sm="12"><el-form-item label="คำโปรย"><el-input v-model="f.tagline" /></el-form-item></el-col>
+          <el-col :xs="24" :sm="12"><el-form-item label="รสชาติ"><el-input v-model="f.flavor" /></el-form-item></el-col>
+          <el-col :span="24"><el-form-item label="รายละเอียด"><el-input v-model="f.description" type="textarea" :rows="3" /></el-form-item></el-col>
+          <el-col :xs="12" :sm="6"><el-form-item label="น้ำหนัก (g)"><el-input-number v-model="f.weight_g" :min="1" style="width: 100%" /></el-form-item></el-col>
+          <el-col :xs="12" :sm="6"><el-form-item label="สต็อก"><el-input-number v-model="f.stock" :min="0" style="width: 100%" /></el-form-item></el-col>
+          <el-col :xs="12" :sm="6"><el-form-item label="ค่าคอม (%)"><el-input-number v-model="f.commission_rate" :min="0" :max="50" :step="0.5" style="width: 100%" /></el-form-item></el-col>
+          <el-col :xs="12" :sm="6"><el-form-item label="แสดงหน้าร้าน"><el-switch v-model="f.active" /></el-form-item></el-col>
+          <el-col :xs="24" :sm="12"><el-form-item label="รูปทรงแพ็กเกจ"><el-radio-group v-model="f.shape"><el-radio-button value="pouch">ซอง</el-radio-button><el-radio-button value="jar">กระปุก</el-radio-button><el-radio-button value="wrap">เม็ดห่อ</el-radio-button><el-radio-button value="box">กล่อง</el-radio-button></el-radio-group></el-form-item></el-col>
+          <el-col :xs="24" :sm="12"><el-form-item label="สีหลัก / สีรอง"><el-color-picker v-model="f.color1" /> <el-color-picker v-model="f.color2" style="margin-left: 8px" /><div style="width: 54px; margin-left: 16px"><CandyArt :color1="f.color1" :color2="f.color2" :shape="f.shape" seed="preview" /></div></el-form-item></el-col>
+        </el-row>
+        <el-form-item label="ขั้นราคากลุ่ม — ยิ่งคนเข้ากลุ่มเยอะ ราคายิ่งลด (ขั้นแรกต้องเป็น 1 คน = ราคาปกติ)">
+          <div v-for="(t, i) in f.tiers" :key="i" class="tier">
+            <el-input-number v-model="t.min" :min="1" :disabled="i === 0" /><span>คนขึ้นไป →</span><el-input-number v-model="t.price" :min="1" :precision="2" /><span>บาท/ชิ้น</span>
+            <el-button v-if="i > 0" text type="danger" @click="f.tiers.splice(i, 1)">ลบ</el-button>
+          </div>
+          <el-button v-if="f.tiers.length < 8" size="small" @click="addTier">+ เพิ่มขั้น</el-button>
+        </el-form-item>
+      </el-form>
+      <template #footer><el-button @click="dlg = false">ยกเลิก</el-button><el-button type="primary" :loading="busy" @click="save">บันทึก</el-button></template>
+    </el-dialog>
+  </div>
+</template>
+<style scoped>.tier { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; width: 100%; }</style>
