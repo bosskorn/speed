@@ -5,7 +5,7 @@ import { ElMessage } from 'element-plus';
 import { get, post } from '../../api.js';
 import { useApp } from '../../stores/app.js';
 import { baht, getRef } from '../../utils.js';
-import CandyArt from '../../components/CandyArt.vue';
+import ProductImage from '../../components/ProductImage.vue';
 
 const route = useRoute(); const router = useRouter(); const app = useApp();
 const p = ref(null); const group = ref(null); const err = ref(''); const busy = ref(false); const formRef = ref();
@@ -63,7 +63,7 @@ const modeText = { solo: 'ซื้อเดี่ยว (ราคาปกต�
         <div class="card sum">
           <el-tag round effect="dark" :type="mode === 'solo' ? 'info' : 'danger'">{{ modeText[mode] }}</el-tag>
           <div class="row">
-            <div class="thumb"><CandyArt :color1="p.color1" :color2="p.color2" :shape="p.shape" :seed="p.slug" /></div>
+            <div class="thumb"><ProductImage :p="p" /></div>
             <div style="flex: 1"><b>{{ p.name }}</b><div class="muted">{{ baht(unit) }} × </div><el-input-number v-model="form.qty" :min="1" :max="Math.min(app.config.max_qty, p.stock)" size="small" /></div>
           </div>
           <el-divider />

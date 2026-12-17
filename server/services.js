@@ -100,6 +100,7 @@ export function createServices(db, hub, env) {
       id: p.id, slug: p.slug, name: p.name, tagline: p.tagline, description: p.description, flavor: p.flavor,
       weight_g: p.weight_g, price: p.price, tiers: parseTiers(p), stock: p.stock, active: !!p.active,
       color1: p.color1, color2: p.color2, shape: p.shape, commission_rate: p.commission_rate,
+      category: p.category, image: p.image, is_new: !!p.is_new, is_best: !!p.is_best, priced: p.price > 0,
     };
   }
 
@@ -189,6 +190,7 @@ export function createServices(db, hub, env) {
       if (!Number.isInteger(qty) || qty < 1 || qty > s.max_qty) throw fail(400, `จำนวนต้องอยู่ระหว่าง 1–${s.max_qty} ชิ้น`);
       const p = q('SELECT * FROM products WHERE id=? AND active=1').get(Number(input.product_id));
       if (!p) throw fail(404, 'ไม่พบสินค้า');
+      if (p.price <= 0) throw fail(409, 'สินค้านี้ยังไม่เปิดขาย');
       if (p.stock < qty) throw fail(409, `สินค้าเหลือ ${p.stock} ชิ้น`);
       const mode = ['solo', 'start', 'join'].includes(input.mode) ? input.mode : 'solo';
       const tiers = parseTiers(p);

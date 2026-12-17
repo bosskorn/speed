@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { createApp } from '../server/index.js';
+import { importCatalog } from '../server/import-catalog.js';
 
 const app = createApp({ DB_FILE: ':memory:', DEMO_MODE: '1', ADMIN_PASSWORD: 'adminpass123', ADMIN_PHONE: '0899999999', WEBHOOK_SECRET: 'testsecret', SHIPPING_SIM_SECONDS: '0' });
 await new Promise((r) => app.server.listen(0, r));
@@ -164,4 +165,19 @@ test('หลังบ้าน: สรุป รายงานค่าคอ�
 test('ลูกค้าส่งฟอร์ม OEM → แอดมินเห็น lead', async () => {
   assert.equal((await new Client().post('/api/oem', { name: 'บริษัท ก', phone: '0855555555', company: 'ก จำกัด', quantity: '5,000 ชิ้น', message: 'สนใจผลิตลูกอมแบรนด์ตัวเอง' })).status, 200);
   assert.equal((await ctx.admin.get('/api/admin/leads')).data.length, 1);
+});
+
+test('นำเข้าสินค้าจากเว็บทางการเป็นฉบับร่าง: ซ่อนจากหน้าร้าน ขายไม่ได้จนกว่าจะตั้งราคา', async () => {
+  const r = importCatalog(app.db); assert.equal(r.added, 39);
+  assert.equal(importCatalog(app.db).added, 0); // รันซ้ำไม่ซ้ำซ้อน
+  assert.equal((await new Client().get('/api/products')).data.length, 6); // ยังเห็นเฉพาะตัวอย่าง
+  const list = (await ctx.admin.get('/api/admin/products')).data;
+  const draft = list.find((p) => p.slug.startsWith('jsb-')); assert.equal(draft.priced, false); assert.ok(draft.image); assert.ok(['lollipop', 'candy', 'sour-candy'].includes(draft.category));
+  assert.equal((await new Client().get(`/api/products/${draft.slug}`)).status, 404);
+  // เปิดขายโดยยังไม่ใส่ราคาไม่ได้
+  assert.equal((await ctx.admin.put(`/api/admin/products/${draft.id}`, { ...draft, active: true, weight_g: 100, tiers: [{ min: 1, price: 0 }] })).status, 400);
+  // ตั้งราคาแล้วเปิดขายได้
+  const ok = await ctx.admin.put(`/api/admin/products/${draft.id}`, { ...draft, active: true, weight_g: 100, stock: 10, tiers: [{ min: 1, price: 5000 }, { min: 5, price: 4000 }] });
+  assert.equal(ok.status, 200); assert.equal(ok.data.priced, true);
+  assert.equal((await new Client().get('/api/products')).data.length, 7);
 });

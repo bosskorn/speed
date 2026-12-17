@@ -5,7 +5,7 @@ import { ElMessage } from 'element-plus';
 import { get, listen } from '../../api.js';
 import { useApp } from '../../stores/app.js';
 import { baht, pct } from '../../utils.js';
-import CandyArt from '../../components/CandyArt.vue';
+import ProductImage from '../../components/ProductImage.vue';
 import TierLadder from '../../components/TierLadder.vue';
 import Countdown from '../../components/Countdown.vue';
 import ShareBox from '../../components/ShareBox.vue';
@@ -28,7 +28,7 @@ function join() { router.push({ path: '/checkout', query: { p: g.value.product.s
     <el-result v-else-if="missing" icon="warning" title="ไม่พบกลุ่มนี้" sub-title="ลิงก์อาจผิดหรือกลุ่มยังไม่เปิด"><template #extra><el-button type="primary" @click="router.push('/')">ดูสินค้า</el-button></template></el-result>
     <template v-else>
       <div class="hero card" :style="{ background: `linear-gradient(135deg, ${g.product.color1}22, ${g.product.color2}26)` }">
-        <div class="art"><CandyArt :color1="g.product.color1" :color2="g.product.color2" :shape="g.product.shape" :seed="g.product.slug" /></div>
+        <div class="art"><ProductImage :p="g.product" /></div>
         <div class="info">
           <el-tag :type="open ? 'success' : 'info'" round effect="dark">{{ open ? 'กลุ่มกำลังเปิด' : 'กลุ่มปิดแล้ว' }}</el-tag>
           <h1>{{ g.product.name }}</h1>

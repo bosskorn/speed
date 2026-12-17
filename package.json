@@ -12,6 +12,7 @@
     "dev": "DEMO_MODE=1 node --no-warnings --watch server/index.js",
     "test": "node --no-warnings test/smoke.test.js",
     "build": "cd web && npm install && npm run build",
-    "setup": "npm run build"
+    "setup": "npm run build",
+    "import:catalog": "node --no-warnings server/import-catalog.js"
   }
 }

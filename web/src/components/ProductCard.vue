@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import CandyArt from './CandyArt.vue';
+import ProductImage from './ProductImage.vue';
 import { baht, pct } from '../utils.js';
 const props = defineProps({ p: Object });
 const best = computed(() => props.p.tiers[props.p.tiers.length - 1]);
@@ -9,8 +9,9 @@ const best = computed(() => props.p.tiers[props.p.tiers.length - 1]);
 <template>
   <router-link :to="`/p/${p.slug}`" class="pcard">
     <div class="art" :style="{ background: `linear-gradient(160deg, ${p.color1}22, ${p.color2}22)` }">
-      <el-tag class="badge" type="danger" effect="dark" round>ลดสูงสุด {{ pct(p.price, best.price) }}%</el-tag>
-      <CandyArt :color1="p.color1" :color2="p.color2" :shape="p.shape" :seed="p.slug" :label="p.name" />
+      <el-tag v-if="best.price < p.price" class="badge" type="danger" effect="dark" round>ลดสูงสุด {{ pct(p.price, best.price) }}%</el-tag>
+      <el-tag v-else-if="p.is_new" class="badge" effect="dark" round>สินค้าใหม่</el-tag>
+      <ProductImage :p="p" />
     </div>
     <div class="info">
       <div class="name">{{ p.name }}</div>
@@ -18,7 +19,7 @@ const best = computed(() => props.p.tiers[props.p.tiers.length - 1]);
       <div class="prices">
         <span class="now">{{ baht(best.price) }}</span>
         <span class="was">{{ baht(p.price) }}</span>
-        <span class="unit">/ {{ p.weight_g }}g</span>
+        <span v-if="p.weight_g" class="unit">/ {{ p.weight_g }}g</span>
       </div>
       <div class="hint">ซื้อกลุ่ม {{ best.min }} คน</div>
       <el-tag v-if="p.stock < 1" type="info" size="small">หมดชั่วคราว</el-tag>

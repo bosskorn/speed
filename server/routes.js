@@ -213,17 +213,18 @@ export function buildRouter(S, hub, env) {
     if (!/^[a-z0-9-]+$/.test(slug)) throw fail(400, 'slug ใช้ได้เฉพาะ a-z 0-9 และ -');
     if (!COLOR.test(b.color1 || '') || !COLOR.test(b.color2 || '')) throw fail(400, 'สีต้องเป็นรูปแบบ #rrggbb');
     if (!SHAPES.includes(b.shape)) throw fail(400, 'รูปทรงบรรจุภัณฑ์ไม่ถูกต้อง');
+    const category = ['lollipop', 'candy', 'sour-candy', ''].includes(b.category || '') ? (b.category || null) : null;
     const stock = Number(b.stock), weight = Number(b.weight_g);
     if (!Number.isInteger(stock) || stock < 0) throw fail(400, 'สต็อกไม่ถูกต้อง');
     if (!Number.isInteger(weight) || weight < 1) throw fail(400, 'น้ำหนักไม่ถูกต้อง');
     return [slug, str(b.name, { min: 2, max: 100, name: 'ชื่อสินค้า' }), str(b.flavor, { max: 60 }), str(b.tagline, { max: 120 }), str(b.description, { max: 2000 }),
-      weight, tiers[0].price, JSON.stringify(tiers), stock, b.active === false || b.active === 0 ? 0 : 1, b.color1, b.color2, b.shape, rate, Number(b.sort) || 0];
+      weight, tiers[0].price, JSON.stringify(tiers), stock, b.active === false || b.active === 0 ? 0 : 1, b.color1, b.color2, b.shape, rate, Number(b.sort) || 0, category];
   }
   r.get('/api/admin/products', () => S.q('SELECT * FROM products ORDER BY sort,id').all().map(S.productView), A);
   r.post('/api/admin/products', ({ body }) => {
     const v = productInput(body);
     try {
-      const id = S.q(`INSERT INTO products(slug,name,flavor,tagline,description,weight_g,price,tiers,stock,active,color1,color2,shape,commission_rate,sort,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(...v, Date.now()).lastInsertRowid;
+      const id = S.q(`INSERT INTO products(slug,name,flavor,tagline,description,weight_g,price,tiers,stock,active,color1,color2,shape,commission_rate,sort,category,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(...v, Date.now()).lastInsertRowid;
       return S.productView(S.q('SELECT * FROM products WHERE id=?').get(id));
     } catch (e) { if (/UNIQUE/.test(e.message)) throw fail(409, 'slug นี้ถูกใช้แล้ว'); throw e; }
   }, A);
@@ -232,7 +233,7 @@ export function buildRouter(S, hub, env) {
     if (!p) throw fail(404, 'ไม่พบสินค้า');
     const v = productInput(body);
     try {
-      S.q(`UPDATE products SET slug=?,name=?,flavor=?,tagline=?,description=?,weight_g=?,price=?,tiers=?,stock=?,active=?,color1=?,color2=?,shape=?,commission_rate=?,sort=? WHERE id=?`).run(...v, p.id);
+      S.q(`UPDATE products SET slug=?,name=?,flavor=?,tagline=?,description=?,weight_g=?,price=?,tiers=?,stock=?,active=?,color1=?,color2=?,shape=?,commission_rate=?,sort=?,category=? WHERE id=?`).run(...v, p.id);
     } catch (e) { if (/UNIQUE/.test(e.message)) throw fail(409, 'slug นี้ถูกใช้แล้ว'); throw e; }
     return S.productView(S.q('SELECT * FROM products WHERE id=?').get(p.id));
   }, A);

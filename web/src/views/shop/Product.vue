@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { get } from '../../api.js';
 import { useApp } from '../../stores/app.js';
 import { baht, pct } from '../../utils.js';
-import CandyArt from '../../components/CandyArt.vue';
+import ProductImage from '../../components/ProductImage.vue';
 import TierLadder from '../../components/TierLadder.vue';
 import Countdown from '../../components/Countdown.vue';
 import ShareBox from '../../components/ShareBox.vue';
@@ -28,7 +28,7 @@ function buy(mode) { router.push({ path: '/checkout', query: { p: p.value.slug, 
       <el-breadcrumb separator="/" style="margin-bottom: 14px"><el-breadcrumb-item :to="{ path: '/' }">ร้านค้า</el-breadcrumb-item><el-breadcrumb-item>{{ p.name }}</el-breadcrumb-item></el-breadcrumb>
       <el-row :gutter="28">
         <el-col :xs="24" :md="11">
-          <div class="stage" :style="{ background: `linear-gradient(160deg, ${p.color1}33, ${p.color2}2a)` }"><CandyArt :color1="p.color1" :color2="p.color2" :shape="p.shape" :seed="p.slug" :label="p.name" /></div>
+          <div class="stage" :style="{ background: `linear-gradient(160deg, ${p.color1}33, ${p.color2}2a)` }"><ProductImage :p="p" /></div>
         </el-col>
         <el-col :xs="24" :md="13">
           <div class="stack">
@@ -36,7 +36,7 @@ function buy(mode) { router.push({ path: '/checkout', query: { p: p.value.slug, 
               <el-tag v-if="p.flavor" round effect="plain" type="danger">{{ p.flavor }}</el-tag>
               <h1>{{ p.name }}</h1>
               <p class="muted">{{ p.tagline }}</p>
-              <div class="price"><span class="now">{{ baht(p.price) }}</span><span class="muted"> / {{ p.weight_g }} กรัม</span></div>
+              <div class="price"><span class="now">{{ baht(p.price) }}</span><span v-if="p.weight_g" class="muted"> / {{ p.weight_g }} กรัม</span></div>
             </div>
 
             <div class="card ladder">

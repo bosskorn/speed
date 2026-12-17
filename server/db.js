@@ -138,11 +138,19 @@ const SEED_PRODUCTS = [
     tiers: [[1, 24900], [3, 21900], [5, 18900], [10, 16900]], color1: '#d6245c', color2: '#4a0f22', stock: 300, rate: 10 },
 ];
 
+// เพิ่มคอลัมน์ให้ฐานข้อมูลเดิม (idempotent)
+const PRODUCT_COLS = { category: "TEXT", image: "TEXT", source_url: "TEXT", is_new: "INTEGER NOT NULL DEFAULT 0", is_best: "INTEGER NOT NULL DEFAULT 0" };
+function migrate(db) {
+  const have = new Set(db.prepare('PRAGMA table_info(products)').all().map((c) => c.name));
+  for (const [col, def] of Object.entries(PRODUCT_COLS)) if (!have.has(col)) db.exec(`ALTER TABLE products ADD COLUMN ${col} ${def}`);
+}
+
 export function openDb(file) {
   if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
   db.exec(SCHEMA);
+  migrate(db);
   return db;
 }
 
