@@ -2,8 +2,8 @@ import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { shop } from '@/config/shop'
 
-const KEY = 'officemate.cart.v1'
-const ORDERS = 'officemate.orders.v1'
+const KEY = 'khiankrop.cart.v1'
+const ORDERS = 'khiankrop.orders.v1'
 
 export const useCart = defineStore('cart', () => {
   // เก็บสำเนาชื่อ/ราคา/รูปไว้ในตะกร้า เพื่อให้ตะกร้ายังแสดงได้แม้ข้อมูลสินค้าอัปเดต
@@ -31,7 +31,7 @@ export const useCart = defineStore('cart', () => {
 
   function placeOrder(customer) {
     const order = {
-      no: 'OM' + Date.now().toString(36).toUpperCase(),
+      no: 'KK' + Date.now().toString(36).toUpperCase(),
       at: new Date().toISOString(),
       customer,
       lines: lines.value.map((l) => ({ ...l })),
