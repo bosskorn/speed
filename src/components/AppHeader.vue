@@ -49,8 +49,8 @@ const menu = computed(() => catalog.categories)
     <div class="container main">
       <button class="menu-btn hidden-sm-and-up" aria-label="หมวดหมู่" @click="drawer = true"><el-icon :size="22"><Menu /></el-icon></button>
       <router-link to="/" class="logo">
-        <span class="mark display">ข</span>
-        <span class="words"><b class="display">{{ shop.name }}</b><small class="hidden-xs-only">{{ shop.nameEn.toUpperCase() }} · STATIONERY &amp; OFFICE</small></span>
+        <span class="mark display">B</span>
+        <span class="words"><b class="display">{{ shop.name }}</b><small class="hidden-xs-only">{{ shop.nameTh }} · STATIONERY &amp; OFFICE</small></span>
       </router-link>
 
       <div class="search-wrap">

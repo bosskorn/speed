@@ -38,7 +38,7 @@ const perks = [
         <p class="muted">{{ shop.address }}</p>
       </div>
     </div>
-    <div class="copy">© {{ new Date().getFullYear() }} {{ shop.name }} ({{ shop.nameEn }}) · ราคาและสต็อกอาจเปลี่ยนแปลงโดยไม่แจ้งล่วงหน้า</div>
+    <div class="copy">© {{ new Date().getFullYear() }} {{ shop.name }} ({{ shop.nameTh }}) · ราคาและสต็อกอาจเปลี่ยนแปลงโดยไม่แจ้งล่วงหน้า</div>
   </footer>
 </template>
 

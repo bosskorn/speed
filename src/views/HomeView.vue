@@ -100,7 +100,7 @@ const hoverCat = computed(() => catalog.categories.find((c) => c.slug === hover.
 
       <aside class="side hidden-md-and-down">
         <div class="hello">
-          <div class="av display">ข</div>
+          <div class="av display">B</div>
           <div><b class="display">สวัสดีค่ะ 👋</b><div class="muted">ยินดีต้อนรับสู่ {{ shop.name }}</div></div>
         </div>
         <div class="side-cps">
@@ -216,7 +216,7 @@ const hoverCat = computed(() => catalog.categories.find((c) => c.slug === hover.
 .banner { position: relative; display: flex; align-items: center; height: 100%; padding: 0 44px; color: #fff; overflow: hidden; }
 .b-text { position: relative; z-index: 2; max-width: 52%; }
 .b-kicker { display: inline-block; background: rgba(255,255,255,.22); padding: 4px 14px; border-radius: 99px; font-size: 15px; font-weight: 600; }
-.banner h1 { font-size: clamp(30px, 4.2vw, 54px); font-weight: 800; margin: 12px 0 6px; line-height: 1.1; text-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.banner h1 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 800; margin: 12px 0 6px; line-height: 1.1; text-shadow: 0 4px 16px rgba(0,0,0,.15); white-space: nowrap; }
 .banner p { margin: 0 0 20px; font-size: 16px; opacity: .95; }
 .b-cta { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--brand-2); padding: 10px 24px; border-radius: 99px; font-weight: 700; font-size: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
 .b-imgs { position: absolute; right: 30px; top: 0; bottom: 0; width: 46%; z-index: 2; }
