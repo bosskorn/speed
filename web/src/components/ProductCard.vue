@@ -28,7 +28,7 @@ const best = computed(() => props.p.tiers[props.p.tiers.length - 1]);
 
 <style scoped>
 .pcard { display: block; background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; color: inherit; text-decoration: none; height: 100%; }
-.pcard:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(124, 58, 237, .16); }
+.pcard:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(168, 23, 74, .16); }
 .art { padding: 20px 22px 8px; position: relative; }
 .badge { position: absolute; top: 12px; left: 12px; font-weight: 600; z-index: 1; }
 .info { padding: 12px 16px 18px; }
@@ -38,6 +38,6 @@ const best = computed(() => props.p.tiers[props.p.tiers.length - 1]);
 .now { font-size: 22px; font-weight: 800; color: var(--pink); }
 .was { text-decoration: line-through; color: var(--muted); font-size: 13px; }
 .unit { color: var(--muted); font-size: 12px; }
-.hint { font-size: 12px; color: var(--grape); font-weight: 500; margin-top: 2px; }
+.hint { font-size: 12px; color: var(--pink-dark); font-weight: 500; margin-top: 2px; }
 @media (max-width: 600px) { .art { padding: 14px 12px 4px; } .info { padding: 8px 12px 14px; } .name { font-size: 14px; } .now { font-size: 18px; } }
 </style>

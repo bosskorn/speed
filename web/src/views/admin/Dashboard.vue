@@ -12,11 +12,11 @@ onMounted(() => { load(); window.addEventListener('admin-event', onEv); });
 onUnmounted(() => window.removeEventListener('admin-event', onEv));
 const max = computed(() => Math.max(1, ...s.value.days.map((d) => d.revenue)));
 const cards = computed(() => s.value && [
-  { l: 'ออเดอร์วันนี้', v: num(s.value.today.orders), sub: baht(s.value.today.revenue), c: 'var(--pink)' },
-  { l: 'ยอดขายเดือนนี้', v: baht(s.value.month.revenue), sub: `${num(s.value.month.orders)} ออเดอร์`, c: 'var(--grape)' },
-  { l: 'ต้องแพ็ก/ส่ง', v: num(s.value.to_ship), sub: 'ออเดอร์ที่ชำระแล้ว', c: '#f59f00', to: '/admin/orders' },
-  { l: 'ค่าคอมที่ต้องจ่ายเดือนนี้', v: baht(s.value.month.commission), sub: `สะสมทั้งหมด ${baht(s.value.commission_all)}`, c: '#12b886', to: '/admin/commissions' },
-  { l: 'คำขอถอนรอโอน', v: num(s.value.pending_withdrawals.count), sub: baht(s.value.pending_withdrawals.net), c: '#e03131', to: '/admin/withdrawals' },
+  { l: 'ออเดอร์วันนี้', v: num(s.value.today.orders), sub: baht(s.value.today.revenue), c: 'var(--ink)' },
+  { l: 'ยอดขายเดือนนี้', v: baht(s.value.month.revenue), sub: `${num(s.value.month.orders)} ออเดอร์`, c: 'var(--ink)' },
+  { l: 'ต้องแพ็ก/ส่ง', v: num(s.value.to_ship), sub: 'ออเดอร์ที่ชำระแล้ว', c: 'var(--pink)', to: '/admin/orders' },
+  { l: 'ค่าคอมที่ต้องจ่ายเดือนนี้', v: baht(s.value.month.commission), sub: `สะสมทั้งหมด ${baht(s.value.commission_all)}`, c: 'var(--pink)', to: '/admin/commissions' },
+  { l: 'คำขอถอนรอโอน', v: num(s.value.pending_withdrawals.count), sub: baht(s.value.pending_withdrawals.net), c: 'var(--pink)', to: '/admin/withdrawals' },
   { l: 'ยอดค้างในกระเป๋านายหน้า/ลูกค้า', v: baht(s.value.wallet_liability), sub: 'เงินที่ผู้ใช้ถอนได้', c: 'var(--ink)' },
 ]);
 </script>
@@ -63,6 +63,6 @@ const cards = computed(() => s.value && [
 .stat { border-radius: 18px; height: 100%; } .stat.link { cursor: pointer; } .stat.link:hover { border-color: var(--pink); }
 .l { font-size: 12px; color: var(--muted); min-height: 32px; } .v { font-size: 24px; font-weight: 800; margin: 2px 0; } .sub { font-size: 12px; color: var(--muted); }
 .chart { display: flex; align-items: flex-end; gap: 6px; height: 190px; padding-top: 10px; } .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-.bar { width: 100%; max-width: 28px; background: linear-gradient(180deg, var(--pink), var(--grape)); border-radius: 8px 8px 3px 3px; } .val { font-size: 11px; color: var(--muted); height: 16px; } .day { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.bar { width: 100%; max-width: 28px; background: var(--pink); border-radius: 8px 8px 3px 3px; } .val { font-size: 11px; color: var(--muted); height: 16px; } .day { font-size: 11px; color: var(--muted); margin-top: 4px; }
 .ls { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--line-strong); } .hr { display: flex; justify-content: space-between; align-items: center; }
 </style>

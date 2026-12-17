@@ -40,8 +40,8 @@ async function logout() { await app.logout(); router.push('/'); }
 </template>
 
 <style scoped>
-.me { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; } .av { background: linear-gradient(135deg, var(--pink), var(--grape)); color: #fff; font-size: 22px; font-weight: 700; }
-.bal { background: linear-gradient(135deg, #fff0f6, #f3e8ff); padding: 10px 18px; border-radius: 18px; cursor: pointer; } .bal b { font-size: 22px; color: var(--grape); }
+.me { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; } .av { background: var(--pink); color: #fff; font-size: 22px; font-weight: 700; }
+  .bal { background: var(--pink-soft); padding: 10px 18px; border-radius: 18px; cursor: pointer; } .bal b { font-size: 22px; color: var(--pink-dark); }
 .quick { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .oc { display: block; text-decoration: none; color: inherit; padding: 16px 18px; } .oc:hover { border-color: var(--pink); }
 .r1, .r2 { display: flex; justify-content: space-between; gap: 8px; align-items: center; } .r2 { margin-top: 4px; font-size: 14px; }

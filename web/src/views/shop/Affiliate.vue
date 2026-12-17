@@ -28,7 +28,7 @@ async function join() {
     <!-- ยังไม่เป็นนายหน้า -->
     <template v-if="!app.user?.is_affiliate">
       <div class="hero">
-        <el-tag effect="dark" round type="success">นายหน้า JSB · สมัครฟรี</el-tag>
+        <el-tag effect="dark" round>นายหน้า JSB · สมัครฟรี</el-tag>
         <h1>แชร์ลิงก์ลูกอม<br /><span class="grad-text">รับค่าคอมสูงสุด {{ maxRate }}%</span></h1>
         <p>ไม่ต้องสต็อกของ ไม่ต้องแพ็ก ไม่ต้องส่ง แค่แชร์ลิงก์ — ทุกออเดอร์ที่ซื้อผ่านลิงก์ของคุณ ค่าคอมเข้ากระเป๋าทันทีที่ลูกค้าชำระเงิน และ<b>ถอนได้เลย</b></p>
         <el-button type="primary" size="large" round :loading="busy" style="height: 52px; padding: 0 36px" @click="join">{{ app.user ? 'สมัครเป็นนายหน้าเลย' : 'สมัครสมาชิก & เป็นนายหน้า' }}</el-button>
@@ -60,7 +60,7 @@ async function join() {
       <el-skeleton v-if="!stats" :rows="5" animated />
       <template v-else>
         <el-row :gutter="12">
-          <el-col :xs="12" :md="6" v-for="s in [['ยอดในกระเป๋า', baht(stats.balance), 'var(--grape)'], ['ค่าคอมเดือนนี้', baht(stats.this_month), 'var(--pink)'], ['ค่าคอมสะสม', baht(stats.earned), '#12b886'], ['คลิก / ออเดอร์', `${num(stats.clicks)} / ${num(stats.orders)}`, 'var(--ink)']]" :key="s[0]" style="margin-bottom: 12px">
+          <el-col :xs="12" :md="6" v-for="s in [['ยอดในกระเป๋า', baht(stats.balance), 'var(--pink)'], ['ค่าคอมเดือนนี้', baht(stats.this_month), 'var(--ink)'], ['ค่าคอมสะสม', baht(stats.earned), 'var(--ink)'], ['คลิก / ออเดอร์', `${num(stats.clicks)} / ${num(stats.orders)}`, 'var(--ink)']]" :key="s[0]" style="margin-bottom: 12px">
             <div class="card stat"><div class="muted">{{ s[0] }}</div><div class="n" :style="{ color: s[2] }">{{ s[1] }}</div></div>
           </el-col>
         </el-row>
@@ -92,8 +92,8 @@ async function join() {
 </template>
 
 <style scoped>
-.hero { background: linear-gradient(135deg, #e6fff6, #f3e8ff 70%); border-radius: 32px; padding: 40px; } .hero h1 { font-size: 46px; line-height: 1.15; margin: 14px 0; font-weight: 800; letter-spacing: -1px; } .hero p { max-width: 620px; line-height: 1.7; font-size: 17px; }
-.calc { font-size: 22px; margin-top: 14px; text-align: center; background: #fff0f6; padding: 16px; border-radius: 18px; } .calc b { font-size: 34px; color: var(--pink); }
+.hero { background: var(--pink-soft); border: 1px solid var(--pink-tint); border-radius: 32px; padding: 40px; } .hero h1 { font-size: 46px; line-height: 1.15; margin: 14px 0; font-weight: 800; letter-spacing: -1px; } .hero p { max-width: 620px; line-height: 1.7; font-size: 17px; }
+.calc { font-size: 22px; margin-top: 14px; text-align: center; background: var(--pink-soft); padding: 16px; border-radius: 18px; } .calc b { font-size: 34px; color: var(--pink); }
 .stat .n { font-size: 24px; font-weight: 800; } h3 { margin: 0 0 10px; }
 .rec { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line-strong); } .tiny { font-size: 12px; }
 @media (max-width: 640px) { .hero { padding: 24px 20px; border-radius: 24px; } .hero h1 { font-size: 30px; } .stat .n { font-size: 19px; } }

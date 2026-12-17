@@ -24,8 +24,8 @@ const nextIdx = computed(() => props.tiers.findIndex((t) => t.min > props.size))
 .step .people { font-size: 12px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 3px; font-weight: 500; }
 .step .price { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.3; }
 .step .off { font-size: 11px; color: var(--muted); }
-.step.on { background: linear-gradient(135deg, var(--pink), var(--grape)); border: 2px solid transparent; color: #fff; box-shadow: 0 6px 16px rgba(255, 61, 129, .3); }
+.step.on { background: var(--pink); border: 2px solid transparent; color: #fff; box-shadow: 0 6px 16px rgba(214, 36, 92, .3); }
 .step.on .people, .step.on .price, .step.on .off { color: #fff; }
 .step.next { border-color: var(--pink); border-style: solid; animation: pulse 1.6s infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(255, 61, 129, .15); } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(214, 36, 92, .15); } }
 </style>

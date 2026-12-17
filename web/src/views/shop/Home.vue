@@ -98,17 +98,17 @@ const faqs = [
 </template>
 
 <style scoped>
-.hero { background: radial-gradient(1200px 500px at 85% -10%, #ffd23f55, transparent 60%), linear-gradient(135deg, #ff3d81 0%, #c026d3 55%, #7c3aed 100%); color: #fff; overflow: hidden; }
+.hero { background: linear-gradient(135deg, #d6245c 0%, #a8174a 100%); color: #fff; overflow: hidden; }
 .hero-in { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 20px; padding-top: 48px; padding-bottom: 56px; }
-.pill { background: #ffffff26; border: 1px solid #ffffff55; color: #fff; font-weight: 500; }
+.pill { background: #ffffff1f; border: 1px solid #ffffff55; color: #fff; font-weight: 500; }
 h1 { font-size: 56px; line-height: 1.12; margin: 16px 0 14px; font-weight: 800; letter-spacing: -1px; }
-.hl { background: linear-gradient(90deg, #ffe66d, #fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hl { color: #ffd6e2; }
 .copy p { font-size: 18px; line-height: 1.7; max-width: 560px; opacity: .95; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 18px; }
 .cta .el-button { margin: 0; }
 .cta .el-button:not(.el-button--primary) { background: #ffffff22; color: #fff; border: 1px solid #ffffff77; }
-.cta .el-button--primary { background: #fff; color: var(--pink); }
-.cta .el-button--primary:hover { background: #fff6; color: #fff; }
+.hero .cta .el-button.el-button--primary:not(.is-plain):not(.is-text):not(.is-link):not(.is-disabled) { background: #fff; border-color: #fff; color: var(--pink); }
+.hero .cta .el-button.el-button--primary:not(.is-plain):not(.is-text):not(.is-link):not(.is-disabled):hover { background: var(--pink-soft); border-color: var(--pink-soft); color: var(--pink-dark); }
 .trust { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 14px; opacity: .95; }
 .art { position: relative; min-height: 360px; }
 .blob { position: absolute; inset: 6% 8%; background: #ffffff22; border-radius: 42% 58% 55% 45% / 50% 40% 60% 50%; filter: blur(2px); }
@@ -117,12 +117,12 @@ h1 { font-size: 56px; line-height: 1.12; margin: 16px 0 14px; font-weight: 800; 
 .a3 { position: absolute; width: 42%; right: 0; bottom: 0; animation: float 5.5s ease-in-out -1s infinite; }
 @keyframes float { 50% { transform: translateY(-12px) rotate(2deg); } }
 .step { height: 100%; position: relative; }
-.step .n { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, var(--pink), var(--grape)); color: #fff; font-weight: 800; display: grid; place-items: center; margin-bottom: 10px; font-size: 18px; }
+.step .n { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, var(--pink), var(--pink-dark)); color: #fff; font-weight: 800; display: grid; place-items: center; margin-bottom: 10px; font-size: 18px; }
 .step h3 { margin: 0 0 6px; font-size: 18px; } .step p { margin: 0; color: var(--muted); line-height: 1.6; }
 .band { border-radius: 28px; padding: 32px 36px; margin-bottom: 16px; }
 .band h2 { margin: 0 0 8px; font-size: 26px; } .band p { margin: 0 0 16px; max-width: 640px; line-height: 1.7; }
-.aff { background: linear-gradient(135deg, #2ee6a6, #38bdf8); color: #07302a; }
-.aff .el-button { background: #07302a; color: #fff; border: none; }
+.aff { background: var(--pink-soft); border: 1px solid var(--pink-tint); color: var(--ink); }
+.aff .el-button { background: var(--ink); color: #fff; border: none; }
 .oem { background: var(--ink); color: #fff; }
 .faq { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #fff; padding: 0 18px; }
 @media (max-width: 860px) {

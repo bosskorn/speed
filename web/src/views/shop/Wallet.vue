@@ -92,11 +92,12 @@ const WST = { pending: ['รอโอน', 'warning'], paid: ['โอนแล�
 </template>
 
 <style scoped>
-.bal { background: linear-gradient(135deg, var(--grape), var(--pink)); color: #fff; border-radius: 28px; padding: 26px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.bal { background: var(--ink); color: #fff; border-radius: 28px; padding: 26px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .l { opacity: .85; } .v { font-size: 46px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; } .s { font-size: 13px; opacity: .85; margin-top: 4px; }
-.act { text-align: right; } .act .el-button { background: #fff; color: var(--pink); border: none; min-width: 140px; }
+.act { text-align: right; } .act .el-button { background: var(--pink); color: #fff; border: none; min-width: 140px; }
+.act .el-button.is-disabled { background: #ffffff26; color: #ffffff88; }
 .list { padding: 6px 18px; } .tx { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .tx:last-child { border: 0; }
 .note { font-size: 14px; margin-top: 4px; } .time { font-size: 12px; margin-top: 2px; } .r { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-.sumb { display: flex; justify-content: space-between; background: #fff0f6; padding: 12px 14px; border-radius: 14px; flex-wrap: wrap; gap: 4px; }
+.sumb { display: flex; justify-content: space-between; background: var(--pink-soft); padding: 12px 14px; border-radius: 14px; flex-wrap: wrap; gap: 4px; }
 @media (max-width: 640px) { .v { font-size: 36px; } .act { text-align: left; } }
 </style>

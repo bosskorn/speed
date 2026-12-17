@@ -2,8 +2,8 @@
 // ภาพบรรจุภัณฑ์ลูกอมแบบ SVG (สร้างจากสีของสินค้า ไม่ต้องมีไฟล์รูป)
 import { computed } from 'vue';
 const props = defineProps({
-  color1: { type: String, default: '#ff3d81' },
-  color2: { type: String, default: '#7c3aed' },
+  color1: { type: String, default: '#d6245c' },
+  color2: { type: String, default: '#5b1130' },
   shape: { type: String, default: 'pouch' },
   label: { type: String, default: '' },
   seed: { type: String, default: 'jsb' },
@@ -14,7 +14,7 @@ const hash = computed(() => [...props.seed].reduce((a, c) => (a * 31 + c.charCod
 const pieces = computed(() => {
   const out = []; let h = hash.value;
   const r = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
-  const palette = [props.color1, props.color2, '#ffd23f', '#2ee6a6', '#ffffff'];
+  const palette = [props.color1, props.color2, props.color1, '#ffffff'];
   for (let i = 0; i < 9; i++) out.push({ x: 14 + r() * 172, y: 150 + r() * 36, r: 5 + r() * 5, c: palette[Math.floor(r() * palette.length)], rot: r() * 180 });
   return out;
 });
@@ -37,7 +37,7 @@ const pouchPath = computed(() => `M48 30${zig(30, 48, 152, 1)} Q166 100 152 168$
         <stop offset="0" stop-color="#fff" stop-opacity=".75" /><stop offset=".5" stop-color="#fff" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <ellipse cx="100" cy="186" rx="64" ry="7" fill="#1b1035" opacity=".12" />
+    <ellipse cx="100" cy="186" rx="64" ry="7" fill="#1f1a1d" opacity=".12" />
 
     <!-- pouch -->
     <g v-if="shape === 'pouch'">
@@ -46,7 +46,7 @@ const pouchPath = computed(() => `M48 30${zig(30, 48, 152, 1)} Q166 100 152 168$
       <path d="M60 52 Q56 100 62 150" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round" />
       <ellipse cx="100" cy="96" rx="34" ry="30" fill="#fff" />
       <text x="100" y="98" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="800" font-size="24" :fill="color2">JSB</text>
-      <text x="100" y="114" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="600" font-size="9" fill="#1b1035">CANDY</text>
+      <text x="100" y="114" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="600" font-size="9" fill="#1f1a1d">CANDY</text>
     </g>
 
     <!-- jar -->
@@ -57,7 +57,7 @@ const pouchPath = computed(() => `M48 30${zig(30, 48, 152, 1)} Q166 100 152 168$
       <path d="M58 46 H142 Q156 60 156 90 V152 Q156 172 136 172 H64 Q44 172 44 152 V90 Q44 60 58 46Z" :fill="`url(#${id}s)`" />
       <rect x="62" y="84" width="76" height="46" rx="10" fill="#fff" />
       <text x="100" y="112" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="800" font-size="22" :fill="color2">JSB</text>
-      <text x="100" y="124" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="600" font-size="8" fill="#1b1035">CANDY</text>
+      <text x="100" y="124" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="600" font-size="8" fill="#1f1a1d">CANDY</text>
     </g>
 
     <!-- wrapped candy -->
@@ -82,7 +82,7 @@ const pouchPath = computed(() => `M48 30${zig(30, 48, 152, 1)} Q166 100 152 168$
     </g>
 
     <g v-for="(p, i) in pieces" :key="i" :transform="`rotate(${p.rot} ${p.x} ${p.y})`">
-      <ellipse :cx="p.x" :cy="p.y" :rx="p.r * 1.25" :ry="p.r" :fill="p.c" stroke="#1b1035" stroke-opacity=".08" />
+      <ellipse :cx="p.x" :cy="p.y" :rx="p.r * 1.25" :ry="p.r" :fill="p.c" stroke="#1f1a1d" stroke-opacity=".08" />
       <ellipse :cx="p.x - p.r * .35" :cy="p.y - p.r * .35" :rx="p.r * .4" :ry="p.r * .25" fill="#fff" opacity=".7" />
     </g>
   </svg>

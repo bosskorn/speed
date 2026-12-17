@@ -87,7 +87,7 @@ h1 { margin: 8px 0 4px; font-size: 32px; font-weight: 800; letter-spacing: -.5px
 .btns { display: flex; gap: 10px; flex-wrap: wrap; } .btns .el-button { flex: 1; min-width: 150px; margin: 0; height: 48px; }
 .small { font-size: 12px; margin-top: 10px; }
 .grp { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line-strong); } .grp:last-child { border: 0; }
-.aff { background: linear-gradient(135deg, #e6fff6, #e0f4ff); border-color: #b7f0dc; }
-.aff-cta { display: block; background: #e6fff6; border: 1px dashed #2ee6a6; padding: 14px 18px; border-radius: 18px; text-decoration: none; color: #07302a; font-weight: 600; }
+.aff { background: var(--pink-soft); border-color: var(--pink-tint); }
+.aff-cta { display: block; background: var(--pink-soft); border: 1px dashed var(--pink); padding: 14px 18px; border-radius: 18px; text-decoration: none; color: var(--ink); font-weight: 600; }
 @media (max-width: 768px) { .stage { position: static; margin-bottom: 16px; padding: 18px 40px; } h1 { font-size: 24px; } .now { font-size: 30px; } .btns .el-button { min-width: 100%; } }
 </style>

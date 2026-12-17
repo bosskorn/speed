@@ -34,7 +34,7 @@ function join() { router.push({ path: '/checkout', query: { p: g.value.product.s
           <h1>{{ g.product.name }}</h1>
           <div class="big"><span class="p">{{ baht(g.price_now) }}</span><span class="muted"> /ชิ้น · ลด {{ pct(g.product.price, g.price_now) }}%</span></div>
           <div class="who"><b>{{ g.size }}</b> คนในกลุ่ม<span v-if="open"> · เหลือเวลา <Countdown :until="g.expires_at" /></span></div>
-          <el-progress :percentage="progress" :stroke-width="14" :show-text="false" color="#ff3d81" />
+          <el-progress :percentage="progress" :stroke-width="14" :show-text="false" color="#d6245c" />
           <p v-if="g.next_tier && open" class="need">อีก <b>{{ g.next_tier.need }}</b> คน ราคาลดเหลือ <b>{{ baht(g.next_tier.price) }}</b></p>
           <p v-else-if="open" class="need">ราคาถึงขั้นต่ำสุดแล้ว 🎉</p>
         </div>
@@ -71,7 +71,7 @@ function join() { router.push({ path: '/checkout', query: { p: g.value.product.s
 <style scoped>
 .hero { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; }
 h1 { margin: 10px 0; font-size: 28px; font-weight: 800; } .p { font-size: 40px; font-weight: 800; color: var(--pink); }
-.who { margin: 8px 0 10px; } .need { margin: 10px 0 0; color: var(--grape); font-weight: 500; }
+.who { margin: 8px 0 10px; } .need { margin: 10px 0 0; color: var(--pink-dark); font-weight: 500; }
 .members { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; } h3 { margin: 0 0 6px; }
 @media (max-width: 640px) { .hero { grid-template-columns: 1fr; } .art { max-width: 200px; margin: 0 auto; } h1 { font-size: 22px; } .p { font-size: 32px; } }
 </style>

@@ -70,12 +70,12 @@ async function logout() { await app.logout(); router.push('/'); }
 </template>
 
 <style scoped>
-.adm { min-height: 100vh; background: #f6f3fb; }
+.adm { min-height: 100vh; background: #f5f1f0; }
 .aside { background: var(--ink); color: #fff; position: sticky; top: 0; height: 100vh; overflow: auto; }
-.brand { font-weight: 800; font-size: 20px; padding: 20px; color: #fff; } .aside .brand b { background: linear-gradient(90deg, var(--pink), #c4a1ff); -webkit-background-clip: text; background-clip: text; color: transparent; } .brand small { font-weight: 500; opacity: .6; font-size: 12px; margin-left: 4px; }
+.brand { font-weight: 800; font-size: 20px; padding: 20px; color: #fff; } .aside .brand b { color: #f06a92; } .brand small { font-weight: 500; opacity: .6; font-size: 12px; margin-left: 4px; }
 :deep(.el-drawer .brand) { color: var(--ink); }
-.menu { background: transparent; border: 0; --el-menu-text-color: #cfc6ea; --el-menu-hover-bg-color: #ffffff14; --el-menu-active-color: #fff; --el-menu-bg-color: transparent; }
-.menu :deep(.el-menu-item.is-active) { background: linear-gradient(90deg, var(--pink), #c026d3); color: #fff; border-radius: 12px; }
+.menu { background: transparent; border: 0; --el-menu-text-color: #d8cfd3; --el-menu-hover-bg-color: #ffffff14; --el-menu-active-color: #fff; --el-menu-bg-color: transparent; }
+.menu :deep(.el-menu-item.is-active) { background: var(--pink); color: #fff; border-radius: 12px; }
 .menu :deep(.el-menu-item) { margin: 2px 10px; border-radius: 12px; height: 46px; }
 .hd { display: flex; align-items: center; gap: 10px; background: #fff; border-bottom: 1px solid var(--line); height: 60px; position: sticky; top: 0; z-index: 10; }
 .hd h1 { font-size: 20px; margin: 0; font-weight: 800; } .hd .r { margin-left: auto; display: flex; gap: 6px; } .burger { display: none; }

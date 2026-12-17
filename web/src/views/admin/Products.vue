@@ -8,7 +8,7 @@ import CandyArt from '../../components/CandyArt.vue';
 const rows = ref([]); const dlg = ref(false); const busy = ref(false); const f = ref(null); const editing = ref(null);
 const load = async () => { rows.value = await get('/admin/products'); };
 onMounted(load);
-const blank = () => ({ slug: '', name: '', tagline: '', flavor: '', description: '', weight_g: 100, stock: 100, active: true, color1: '#ff3d81', color2: '#7c3aed', shape: 'pouch', commission_rate: 10, sort: rows.value.length, tiers: [{ min: 1, price: 59 }, { min: 3, price: 52 }, { min: 5, price: 45 }, { min: 10, price: 39 }] });
+const blank = () => ({ slug: '', name: '', tagline: '', flavor: '', description: '', weight_g: 100, stock: 100, active: true, color1: '#d6245c', color2: '#5b1130', shape: 'pouch', commission_rate: 10, sort: rows.value.length, tiers: [{ min: 1, price: 59 }, { min: 3, price: 52 }, { min: 5, price: 45 }, { min: 10, price: 39 }] });
 function edit(p) { editing.value = p?.id || null; f.value = p ? { ...p, tiers: p.tiers.map((t) => ({ min: t.min, price: t.price / 100 })) } : blank(); dlg.value = true; }
 const addTier = () => { const l = f.value.tiers[f.value.tiers.length - 1]; f.value.tiers.push({ min: l.min + 5, price: Math.max(1, l.price - 5) }); };
 async function save() {

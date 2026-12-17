@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS products(
   tiers TEXT NOT NULL,                -- JSON [{min,price}]
   stock INTEGER NOT NULL DEFAULT 0,
   active INTEGER NOT NULL DEFAULT 1,
-  color1 TEXT NOT NULL DEFAULT '#ff3d81', color2 TEXT NOT NULL DEFAULT '#7c3aed',
+  color1 TEXT NOT NULL DEFAULT '#d6245c', color2 TEXT NOT NULL DEFAULT '#5b1130',
   shape TEXT NOT NULL DEFAULT 'pouch',
   commission_rate REAL NOT NULL DEFAULT 10,
   sort INTEGER NOT NULL DEFAULT 0,
@@ -120,22 +120,22 @@ CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 const SEED_PRODUCTS = [
   { slug: 'cola-pop-gummy', name: 'โคล่าป๊อป กัมมี่', flavor: 'โคล่าซ่า', tagline: 'เยลลี่โคล่าเปรี้ยวซ่า เคี้ยวหนึบ', shape: 'pouch',
     description: 'เยลลี่รสโคล่าสุดซ่า เคี้ยวหนึบ เปรี้ยวนิดหวานหน่อย ผลิตจากโรงงานของเราเอง สดใหม่ทุกล็อต', weight: 150,
-    tiers: [[1, 8900], [3, 7900], [5, 6900], [10, 5900]], color1: '#ff5a36', color2: '#3b0a1e', stock: 500, rate: 12 },
+    tiers: [[1, 8900], [3, 7900], [5, 6900], [10, 5900]], color1: '#c2274f', color2: '#4a0f22', stock: 500, rate: 12 },
   { slug: 'sour-rainbow-belt', name: 'เรนโบว์ เบลท์ เปรี้ยวจี๊ด', flavor: 'ผลไม้รวมเปรี้ยว', tagline: 'เยลลี่สายรุ้ง เคลือบเปรี้ยวซ่า', shape: 'pouch',
     description: 'เยลลี่แบบเส้นหลากสี เคลือบน้ำตาลเปรี้ยว กินแล้วหน้าบิดแต่หยุดไม่ได้', weight: 120,
-    tiers: [[1, 7900], [3, 6900], [5, 5900], [10, 5200]], color1: '#a855f7', color2: '#06b6d4', stock: 500, rate: 12 },
+    tiers: [[1, 7900], [3, 6900], [5, 5900], [10, 5200]], color1: '#e0587d', color2: '#8f2145', stock: 500, rate: 12 },
   { slug: 'mango-chili-candy', name: 'มะม่วงพริกเกลือ แคนดี้', flavor: 'มะม่วงพริกเกลือ', tagline: 'ลูกอมรสไทยแท้ หวานเค็มเผ็ดนิดๆ', shape: 'jar',
     description: 'ลูกอมรสมะม่วงน้ำปลาหวาน พริกเกลือ รสชาติไทยที่ไม่เหมือนใคร เหมาะเป็นของฝาก', weight: 100,
-    tiers: [[1, 6900], [3, 5900], [5, 5200], [10, 4500]], color1: '#fbbf24', color2: '#ef4444', stock: 400, rate: 12 },
+    tiers: [[1, 6900], [3, 5900], [5, 5200], [10, 4500]], color1: '#e8825a', color2: '#a53a2a', stock: 400, rate: 12 },
   { slug: 'thai-milk-tea-candy', name: 'ชาไทย มิลค์ ฮาร์ดแคนดี้', flavor: 'ชาไทยนมสด', tagline: 'ลูกอมชาไทย หอมนมเข้มข้น', shape: 'wrap',
     description: 'ลูกอมรสชาไทยนมสด หอมชา หวานมัน ละลายช้า อมแล้วฟิน', weight: 150,
-    tiers: [[1, 6900], [3, 5900], [5, 5200], [10, 4500]], color1: '#fb923c', color2: '#7c2d12', stock: 400, rate: 10 },
+    tiers: [[1, 6900], [3, 5900], [5, 5200], [10, 4500]], color1: '#d9a07a', color2: '#7a4a35', stock: 400, rate: 10 },
   { slug: 'strawberry-marshmallow', name: 'สตรอว์เบอร์รี มาร์ชแมลโลว์', flavor: 'สตรอว์เบอร์รีครีม', tagline: 'มาร์ชแมลโลว์นุ่มฟู ไส้ครีม', shape: 'pouch',
     description: 'มาร์ชแมลโลว์นุ่มละลายในปาก ไส้ครีมสตรอว์เบอร์รี หวานละมุน', weight: 100,
-    tiers: [[1, 5900], [3, 4900], [5, 4500], [10, 3900]], color1: '#ff8fb8', color2: '#ec4899', stock: 400, rate: 10 },
+    tiers: [[1, 5900], [3, 4900], [5, 4500], [10, 3900]], color1: '#f2a6bc', color2: '#d6245c', stock: 400, rate: 10 },
   { slug: 'party-mix-box-500', name: 'JSB ปาร์ตี้ มิกซ์ บ็อกซ์ 500g', flavor: 'รวมทุกรส', tagline: 'รวมฮิตทุกรส ในกล่องเดียว', shape: 'box',
     description: 'กล่องรวมลูกอมและเยลลี่ขายดีทุกรส 500 กรัม เหมาะกับปาร์ตี้ ออฟฟิศ และเป็นของขวัญ', weight: 500,
-    tiers: [[1, 24900], [3, 21900], [5, 18900], [10, 16900]], color1: '#2ee6a6', color2: '#7c3aed', stock: 300, rate: 10 },
+    tiers: [[1, 24900], [3, 21900], [5, 18900], [10, 16900]], color1: '#d6245c', color2: '#4a0f22', stock: 300, rate: 10 },
 ];
 
 export function openDb(file) {
