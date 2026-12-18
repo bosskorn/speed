@@ -121,31 +121,24 @@ const hasFilter = computed(() => Object.keys(route.query).some((k) => k !== 'pag
 </template>
 
 <style scoped>
-.bc { margin-bottom: 12px; }
-.filter { background: #fff; border-radius: var(--radius); padding: 4px 18px; }
-.fr { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); align-items: flex-start; }
+.bc { margin-bottom: 8px; font-size: 12px; }
+.filter { background: #fff; border-radius: var(--radius); padding: 2px 10px; }
+.fr { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--line); align-items: center; }
 .fr:last-child { border-bottom: 0; }
-.fl { flex: none; width: 70px; color: #999; padding-top: 3px; }
-.fo { display: flex; flex-wrap: wrap; gap: 6px 8px; flex: 1; max-height: 96px; overflow: auto; }
-.fo a { padding: 3px 12px; border-radius: 99px; cursor: pointer; color: #333; border: 1px solid transparent; }
-.fo a small { color: #aaa; font-size: 11px; }
-.fo a:hover { color: var(--brand); }
-.fo a.on { color: var(--brand); border-color: var(--brand); background: #fff3ec; font-weight: 600; }
-.custom { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
-.custom .el-input-number { width: 80px; }
-.sortbar { display: flex; align-items: center; gap: 4px; background: #fff; border-radius: var(--radius); padding: 8px 12px; margin: 12px 0; flex-wrap: wrap; }
-.sortbar > a { padding: 6px 16px; border-radius: 8px; cursor: pointer; font-family: var(--font-display); font-weight: 500; }
+.fl { flex: none; width: 52px; color: var(--text-3); font-size: 12px; }
+.fo { display: flex; flex-wrap: nowrap; gap: 6px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.fo::-webkit-scrollbar { display: none; }
+.fo a { padding: 3px 10px; border-radius: 99px; cursor: pointer; color: var(--ink); border: 1px solid #eee; font-size: 12px; white-space: nowrap; }
+.fo a small { color: #aaa; font-size: 10px; }
+.fo a.on { color: var(--brand); border-color: var(--brand); background: #eef4ff; font-weight: 600; }
+.custom { display: none; }
+.sortbar { display: flex; align-items: center; gap: 4px; background: #fff; border-radius: var(--radius); padding: 6px 8px; margin: 8px 0; flex-wrap: wrap; }
+.sortbar > a { padding: 4px 9px; border-radius: 6px; cursor: pointer; font-family: var(--font-display); font-weight: 500; font-size: 12px; white-space: nowrap; }
 .sortbar > a.on { background: var(--grad); color: #fff; }
-.salechk { margin-left: 10px; }
-.count { margin-left: auto; color: #888; font-size: 13px; }
-.count b { color: #333; font-size: 15px; }
+.salechk { margin-left: 4px; }
+.count { width: 100%; color: #888; font-size: 11.5px; padding: 4px 2px 0; }
+.count b { color: var(--ink); font-size: 13px; }
 .count em { font-style: normal; color: var(--brand); font-weight: 700; }
-.clear { color: var(--brand); cursor: pointer; font-size: 13px; margin-left: 12px; }
-.pg { justify-content: center; margin-top: 24px; }
-@media (max-width: 600px) {
-  .filter { padding: 2px 12px; } .fr { gap: 8px; } .fl { width: 56px; font-size: 12px; }
-  .fo { flex-wrap: nowrap; overflow-x: auto; max-height: none; } .fo a { white-space: nowrap; }
-  .custom { display: none; } .count { margin-left: 0; width: 100%; padding: 4px 4px 0; }
-  .sortbar { gap: 2px; padding: 6px; } .sortbar > a { padding: 5px 9px; font-size: 13px; white-space: nowrap; } .salechk { margin-left: 4px; }
-}
+.clear { color: var(--brand); cursor: pointer; font-size: 12px; margin-left: auto; }
+.pg { justify-content: center; margin-top: 16px; }
 </style>

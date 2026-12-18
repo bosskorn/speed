@@ -1,56 +1,73 @@
-/* โทนแบบร้านค้าออนไลน์จีน (Taobao/Tmall/JD): ส้ม-แดงสด ตัดพื้นเทาอ่อน การ์ดขาว ราคาตัวโต */
+/* โทนสี Royal Blue (น่าเชื่อถือสำหรับอุปกรณ์สำนักงาน/B2B) + ราคาสี Coral-Red (กระตุ้นความคุ้มค่าแบบ Pinduoduo) */
 html:root {
-  --brand: #ff5000;
-  --brand-2: #ff2a3d;
-  --grad: linear-gradient(90deg, #ff7a00 0%, #ff5000 45%, #ff2a3d 100%);
-  --grad-soft: linear-gradient(135deg, #fff4ec 0%, #ffe9e4 100%);
-  --price: #ff4400;
-  --yellow: #ffc600;
-  --ink: #1f1f1f;
-  --text-2: #666;
-  --text-3: #999;
-  --line: #eeeeee;
-  --bg: #f4f4f4;
-  --radius: 12px;
-  --maxw: 1240px;
-  --font-display: 'Prompt', 'Noto Sans Thai', sans-serif;
-  --font-body: 'Noto Sans Thai', 'Prompt', -apple-system, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  --brand: #165dff;
+  --brand-2: #2b7cff;
+  --grad: linear-gradient(90deg, #165dff 0%, #2b7cff 100%);
+  --grad-soft: linear-gradient(135deg, #eef4ff 0%, #e0ecff 100%);
+  --price: #f53f3f;
+  --yellow: #ffca28;
+  --ink: #151516;
+  --text-2: #58595b;
+  --text-3: #9c9c9c;
+  --line: #ededed;
+  --bg: #f3f5f8;
+  --radius: 10px;
+  --app-maxw: 440px;
+  --font-display: 'Prompt', 'Noto Sans Thai', 'Sarabun', 'Tahoma', sans-serif;
+  --font-body: 'Noto Sans Thai', 'Prompt', 'Sarabun', -apple-system, 'Tahoma', sans-serif;
 
-  --el-color-primary: #ff5000;
-  --el-color-primary-light-3: #ff8547;
-  --el-color-primary-light-5: #ffa77f;
-  --el-color-primary-light-7: #ffcbb2;
-  --el-color-primary-light-8: #ffdccc;
-  --el-color-primary-light-9: #ffeee5;
-  --el-color-primary-dark-2: #cc4000;
-  --el-color-danger: #ff2a3d;
+  --el-color-primary: #165dff;
+  --el-color-primary-light-3: #457eff;
+  --el-color-primary-light-5: #739eff;
+  --el-color-primary-light-7: #a2bfff;
+  --el-color-primary-light-8: #b9cfff;
+  --el-color-primary-light-9: #e8efff;
+  --el-color-primary-dark-2: #0e42d2;
+  --el-color-danger: #f53f3f;
   --el-font-family: var(--font-body);
   --el-border-radius-base: 8px;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); }
-body { font-family: var(--font-body); font-size: 14px; -webkit-font-smoothing: antialiased; }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: #e6e7ec; color: var(--ink); }
+body { font-family: var(--font-body); font-size: 13.5px; -webkit-font-smoothing: antialiased; font-synthesis: none; text-rendering: optimizeLegibility; }
+#app {
+  width: 100%;
+  max-width: var(--app-maxw);
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--bg);
+  position: relative;
+  box-shadow: 0 0 36px rgba(0, 0, 0, .09);
+  overflow-x: clip;
+}
+@media (max-width: 480px) {
+  html, body { background: var(--bg); }
+  #app { box-shadow: none; }
+}
+
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4, .display { font-family: var(--font-display); }
-.container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
-.page { padding-top: 16px; padding-bottom: 56px; min-height: 60vh; }
-.section { margin-top: 20px; }
-.panel { background: #fff; border-radius: var(--radius); padding: 16px; }
-.card-white { background: #fff; border-radius: var(--radius); padding: 16px; }
-.section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.section-head h2 { margin: 0; font-size: 22px; font-weight: 700; }
-.section-head .more { margin-left: auto; color: var(--text-2); font-size: 13px; }
-.section-head .more:hover { color: var(--brand); }
+.container { width: 100%; padding: 0 10px; }
+.page { padding: 8px 8px calc(74px + env(safe-area-inset-bottom)); min-height: 75dvh; }
+.section { margin-top: 10px; }
+.panel, .card-white { background: #fff; border-radius: var(--radius); padding: 12px; }
+.section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.section-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.section-head .more { margin-left: auto; color: var(--text-2); font-size: 12px; }
 .muted { color: var(--text-3); }
-.grid { display: grid; gap: 12px; grid-template-columns: repeat(5, 1fr); }
-@media (max-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 820px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .page { padding-bottom: 80px; padding-left: 10px; padding-right: 10px; } }
+
+/* Pinduoduo 2-column dense product grid */
+.grid { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
+
 .btn-grad { background: var(--grad) !important; border: 0 !important; color: #fff !important; font-family: var(--font-display); font-weight: 600; }
-.btn-grad:hover { filter: brightness(1.06); }
-.tag-mini { display: inline-flex; align-items: center; height: 18px; padding: 0 5px; border-radius: 4px; font-size: 11px; line-height: 1; border: 1px solid currentColor; color: var(--brand); white-space: nowrap; }
+.btn-grad:active { filter: brightness(0.95); }
+.tag-mini { display: inline-flex; align-items: center; height: 16px; padding: 0 4px; border-radius: 3px; font-size: 10px; line-height: 1; border: 1px solid currentColor; color: var(--brand); white-space: nowrap; }
 .tag-mini.solid { background: var(--grad); color: #fff; border: 0; }
-.tag-mini.yellow { background: var(--yellow); color: #5a3a00; border: 0; }
+.tag-mini.yellow { background: #fff3cd; color: #9c5700; border: 0; }
 .price { color: var(--price); font-weight: 700; font-family: var(--font-display); }
-.old-price { color: var(--text-3); text-decoration: line-through; font-size: 12px; margin-left: 6px; font-weight: 400; }
+.old-price { color: var(--text-3); text-decoration: line-through; font-size: 11px; margin-left: 4px; font-weight: 400; }
 .el-button { font-family: var(--font-display); }
+
+/* Drawer & Dialog ให้อยู่ในกรอบแอปบนจอคอม */
+.el-overlay { max-width: var(--app-maxw); margin: 0 auto; }

@@ -6,7 +6,9 @@ import { shop } from '@/config/shop'
 
 const base = import.meta.env.BASE_URL
 const getJSON = (f, optional) =>
-  fetch(`${base}data/${f}`).then((r) => (r.ok ? r.json() : optional ? [] : Promise.reject(new Error(f)))).catch((e) => (optional ? [] : Promise.reject(e)))
+  fetch(`${base}data/${f}`, { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : optional ? [] : Promise.reject(new Error(f))))
+    .catch((e) => (optional ? [] : Promise.reject(e)))
 
 // ทำให้ข้อความไทยเทียบกันได้: สระอำแบบแยก (นิคหิต+สระอา) -> สระอำ, ตัวพิมพ์เล็ก
 const norm = (t) => (t || '').normalize('NFC').replace(/\u0E4D\u0E32/g, '\u0E33').toLowerCase()
@@ -40,13 +42,18 @@ export const useCatalog = defineStore('catalog', () => {
     return { ...x, oldPrice: null, brand: key }
   }
 
-  function load() {
+  function load(force = false) {
+    if (force) {
+      pending = null
+      error.value = ''
+    }
     if (pending) return pending
     pending = Promise.all([
       getJSON('products.json'), getJSON('categories.json'),
       getJSON('makro-products.json', true), getJSON('makro-categories.json', true),
     ])
       .then(([p, c, mp, mc]) => {
+        brandMeta.clear()
         raw.value = [...p.map(fromSM), ...mp.map(fromMakro)].map((item) => {
           item.pct = discountPct(item)
           item.q = norm(`${item.name} ${item.nameEn || ''} ${brandMeta.get(item.brand)?.name || ''}`)
@@ -58,11 +65,13 @@ export const useCatalog = defineStore('catalog', () => {
         loaded.value = true
       })
       .catch((e) => {
-        error.value = 'โหลดข้อมูลสินค้าไม่สำเร็จ — ลองรัน npm run scrape ก่อน'
+        pending = null
+        error.value = 'โหลดข้อมูลสินค้าไม่สำเร็จ — กรุณาลองรีเฟรชใหม่อีกครั้ง'
         console.error(e)
       })
     return pending
   }
+  const reload = () => load(true)
 
   const products = computed(() => raw.value)
   const byId = computed(() => new Map(raw.value.map((p) => [p.id, p])))
@@ -123,5 +132,5 @@ export const useCatalog = defineStore('catalog', () => {
     return list
   }
 
-  return { categories, loaded, error, products, byId, catName, countBy, brandCount, brandInfo, brands, deals, load, search }
+  return { categories, loaded, error, products, byId, catName, countBy, brandCount, brandInfo, brands, deals, load, reload, search }
 })

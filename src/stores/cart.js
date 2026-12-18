@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { shop } from '@/config/shop'
+import { tierPrice } from '@/utils/groupBuy'
 
 const KEY = 'buddytook.cart.v1'
 const ORDERS = 'buddytook.orders.v1'
@@ -28,14 +29,33 @@ export const useCart = defineStore('cart', () => {
   const discount = computed(() => coupon.value?.off || 0)
   const total = computed(() => Math.max(0, subtotal.value - discount.value) + shipping.value)
 
-  function add(p, qty = 1) {
+  function add(p, qty = 1, isGroup = false) {
+    const base = p.basePrice ?? p.price
     const l = lines.value.find((x) => x.id === p.id)
-    if (l) l.qty = Math.min(999, l.qty + qty)
-    else lines.value.push({ id: p.id, name: p.name, price: p.price, image: p.image, qty })
+    if (l) {
+      l.basePrice = l.basePrice ?? l.price
+      l.qty = Math.min(999, l.qty + qty)
+      l.isGroup = l.isGroup || isGroup
+      l.price = tierPrice(l.basePrice, l.qty, l.isGroup)
+    } else {
+      lines.value.push({
+        id: p.id,
+        name: p.name,
+        basePrice: base,
+        price: tierPrice(base, qty, isGroup),
+        isGroup,
+        image: p.image,
+        qty,
+      })
+    }
   }
   const setQty = (id, qty) => {
     const l = lines.value.find((x) => x.id === id)
-    if (l) l.qty = Math.max(1, Math.min(999, qty || 1))
+    if (l) {
+      l.basePrice = l.basePrice ?? l.price
+      l.qty = Math.max(1, Math.min(999, qty || 1))
+      l.price = tierPrice(l.basePrice, l.qty, l.isGroup)
+    }
   }
   const remove = (id) => (lines.value = lines.value.filter((x) => x.id !== id))
   const clear = () => (lines.value = [])

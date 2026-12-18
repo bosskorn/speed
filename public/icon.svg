@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#165dff" />
+      <stop offset="100%" stop-color="#2b7cff" />
+    </linearGradient>
+    <linearGradient id="tag" x1="310" y1="88" x2="436" y2="214" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6b35" />
+      <stop offset="100%" stop-color="#f53f3f" />
+    </linearGradient>
+  </defs>
+  <!-- App Squircle -->
+  <rect width="512" height="512" rx="120" fill="url(#bg)" />
+  <!-- Shopping Bag Body -->
+  <path d="M126 196C126 178.327 140.327 164 158 164H354C371.673 164 386 178.327 386 196V366C386 394.719 362.719 418 334 418H178C149.281 418 126 394.719 126 366V196Z" fill="#ffffff" />
+  <!-- Bag Handle -->
+  <path d="M196 164V142C196 108.863 222.863 82 256 82C289.137 82 316 108.863 316 142V164" stroke="#ffffff" stroke-width="28" stroke-linecap="round" />
+  <!-- Friendly Buddy Smile + Eyes -->
+  <circle cx="208" cy="252" r="18" fill="#165dff" />
+  <circle cx="304" cy="252" r="18" fill="#165dff" />
+  <path d="M198 304C212 332 234 344 256 344C278 344 300 332 314 304" stroke="#165dff" stroke-width="24" stroke-linecap="round" />
+  <!-- Bargain Discount Spark Badge (top-right) -->
+  <circle cx="382" cy="136" r="56" fill="url(#tag)" stroke="#ffffff" stroke-width="14" />
+  <path d="M382 106L391 127L413 136L391 145L382 166L373 145L351 136L373 127L382 106Z" fill="#ffca28" />
+</svg>

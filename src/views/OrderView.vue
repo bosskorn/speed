@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCart } from '@/stores/cart'
-import { shop } from '@/config/shop'
 import { baht } from '@/utils/format'
 
 const props = defineProps({ no: String })
@@ -30,7 +29,6 @@ const text = computed(() => {
     c.note ? `หมายเหตุ: ${c.note}` : '',
   ].filter(Boolean).join('\n')
 })
-const lineUrl = computed(() => `https://line.me/R/oaMessage/${encodeURIComponent(shop.lineId)}/?${encodeURIComponent(text.value)}`)
 const copy = async () => {
   try { await navigator.clipboard.writeText(text.value); ElMessage.success('คัดลอกออเดอร์แล้ว') }
   catch { ElMessage.error('คัดลอกไม่สำเร็จ ลองเลือกข้อความแล้วคัดลอกเอง') }
@@ -42,15 +40,14 @@ const copy = async () => {
     <template #extra><el-button type="primary" @click="router.push({ name: 'home' })">กลับหน้าแรก</el-button></template>
   </el-result>
   <template v-else>
-    <el-result icon="success" :title="`สร้างออเดอร์ ${order.no} แล้ว`" sub-title="ขั้นตอนสุดท้าย: ส่งออเดอร์ให้ร้านยืนยัน" />
-    <el-alert type="warning" show-icon :closable="false" class="al"
-      title="ออเดอร์ยังไม่ถูกส่งถึงร้านอัตโนมัติ"
-      :description="`กดส่งทาง LINE ${shop.lineId} หรือคัดลอกข้อความไปส่งให้ร้าน แล้วทางร้านจะแจ้งยอดและเลขบัญชีกลับไป`" />
+    <el-result icon="success" :title="`สร้างออเดอร์ ${order.no} แล้ว`" sub-title="บันทึกข้อมูลออเดอร์เรียบร้อย" />
+    <el-alert type="info" show-icon :closable="false" class="al"
+      title="รายละเอียดออเดอร์พร้อมใช้งาน"
+      description="สามารถคัดลอกข้อความด้านล่างเพื่อส่งต่อให้ทีมจัดซื้อหรือเก็บไว้เป็นหลักฐานได้เลย" />
     <div class="card-white box">
       <pre>{{ text }}</pre>
       <div class="acts">
-        <el-button type="success" size="large" tag="a" :href="lineUrl" target="_blank">ส่งออเดอร์ทาง LINE</el-button>
-        <el-button size="large" @click="copy">คัดลอกข้อความ</el-button>
+        <el-button type="primary" size="large" @click="copy">คัดลอกข้อความ</el-button>
         <el-button size="large" text @click="router.push({ name: 'home' })">กลับหน้าแรก</el-button>
       </div>
     </div>
