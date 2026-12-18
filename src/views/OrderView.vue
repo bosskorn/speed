@@ -8,7 +8,7 @@ const props = defineProps({ no: String })
 const cart = useCart()
 const router = useRouter()
 const order = computed(() => cart.getOrder(props.no))
-const payLabel = { transfer: 'โอนเงิน / พร้อมเพย์', cod: 'เก็บเงินปลายทาง', quote: 'ขอใบเสนอราคา' }
+const payLabel = { transfer: 'พร้อมเพย์ / โอนผ่านธนาคาร', card: 'บัตรเครดิต / บัตรเดบิต', cod: 'เก็บเงินปลายทาง (COD)' }
 
 // ข้อความออเดอร์สำหรับส่งให้ร้าน (ไม่มีเซิร์ฟเวอร์รับออเดอร์ในเว็บนี้ จึงส่งผ่าน LINE / คัดลอกส่งเอง)
 const text = computed(() => {
@@ -22,9 +22,8 @@ const text = computed(() => {
     o.discount ? `คูปอง ${o.coupon.code} ลด ${baht(o.discount)}` : '',
     `ยอดรวม ${baht(o.total)}`,
     `ชำระเงิน: ${payLabel[c.payment]}`,
-    `ชื่อ: ${c.name}${c.company ? ` (${c.company})` : ''}`,
-    `โทร: ${c.phone}${c.email ? ` | ${c.email}` : ''}`,
-    c.taxId ? `เลขผู้เสียภาษี: ${c.taxId}` : '',
+    `ชื่อ: ${c.name}`,
+    `โทร: ${c.phone}`,
     `ที่อยู่: ${c.address}`,
     c.note ? `หมายเหตุ: ${c.note}` : '',
   ].filter(Boolean).join('\n')

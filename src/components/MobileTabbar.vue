@@ -1,13 +1,12 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { HomeFilled, Menu, Goods, ShoppingCart } from '@element-plus/icons-vue'
+import { HomeFilled, Menu, VideoCamera, ShoppingCart, User } from '@element-plus/icons-vue'
 import { useCart } from '@/stores/cart'
 
 const cart = useCart()
 const route = useRoute()
-const onDeals = computed(() => route.name === 'products' && !!route.query.sale)
-const onCats = computed(() => route.name === 'products' && !route.query.sale)
+const onCats = computed(() => route.name === 'products')
 </script>
 
 <template>
@@ -20,15 +19,19 @@ const onCats = computed(() => route.name === 'products' && !route.query.sale)
       <el-icon :size="21"><Menu /></el-icon>
       <span>หมวดหมู่</span>
     </router-link>
-    <router-link :to="{ name: 'products', query: { sale: 1, sort: 'discount' } }" class="it" :class="{ on: onDeals }">
-      <el-icon :size="21"><Goods /></el-icon>
-      <span>ลดแรง</span>
+    <router-link to="/live" class="it" active-class="on">
+      <el-icon :size="21"><VideoCamera /></el-icon>
+      <span>ไลฟ์/วิดีโอ</span>
     </router-link>
     <router-link to="/cart" class="it" active-class="on">
       <el-badge :value="cart.count" :hidden="!cart.count" :max="99">
         <el-icon :size="21"><ShoppingCart /></el-icon>
       </el-badge>
       <span>ตะกร้า</span>
+    </router-link>
+    <router-link to="/account" class="it" active-class="on">
+      <el-icon :size="21"><User /></el-icon>
+      <span>บัญชี</span>
     </router-link>
   </nav>
 </template>

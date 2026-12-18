@@ -14,9 +14,11 @@ const q = computed(() => ({
   sale: !!route.query.sale, sort: route.query.sort || 'default',
   min: route.query.min ? +route.query.min : null, max: route.query.max ? +route.query.max : null,
 }))
-const page = computed(() => +route.query.page || 1)
+const limit = ref(shop.pageSize)
+watch(q, () => { limit.value = shop.pageSize })
 const result = computed(() => catalog.search(q.value))
-const shown = computed(() => result.value.slice((page.value - 1) * shop.pageSize, page.value * shop.pageSize))
+const shown = computed(() => result.value.slice(0, limit.value))
+const loadMore = () => { limit.value += shop.pageSize }
 
 const set = (patch) => {
   const next = { ...route.query, ...patch, page: patch.page ?? undefined }
@@ -115,8 +117,11 @@ const hasFilter = computed(() => Object.keys(route.query).some((k) => k !== 'pag
     </el-empty>
     <div v-else class="grid"><ProductCard v-for="p in shown" :key="p.id" :p="p" /></div>
 
-    <el-pagination v-if="result.length > shop.pageSize" class="pg" background layout="prev, pager, next, jumper"
-      :page-size="shop.pageSize" :total="result.length" :current-page="page" :pager-count="7" @current-change="goPage" />
+    <div v-if="shown.length < result.length" class="load-more">
+      <el-button round class="lm-btn" @click="loadMore">
+        โหลดเพิ่มอีก ({{ shown.length.toLocaleString() }} / {{ result.length.toLocaleString() }})
+      </el-button>
+    </div>
   </template>
 </template>
 
@@ -140,5 +145,6 @@ const hasFilter = computed(() => Object.keys(route.query).some((k) => k !== 'pag
 .count b { color: var(--ink); font-size: 13px; }
 .count em { font-style: normal; color: var(--brand); font-weight: 700; }
 .clear { color: var(--brand); cursor: pointer; font-size: 12px; margin-left: auto; }
-.pg { justify-content: center; margin-top: 16px; }
+.load-more { text-align: center; margin-top: 12px; }
+.lm-btn { width: 100%; border-color: #b9cfff; color: var(--brand); }
 </style>

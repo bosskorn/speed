@@ -39,7 +39,7 @@ export const useCatalog = defineStore('catalog', () => {
     const label = (x.brandEn || x.brandName || '').trim()
     const key = label ? 'b-' + label.toLowerCase().replace(/[^a-z0-9ก-๙]+/g, '-') : ''
     if (key && !brandMeta.has(key)) brandMeta.set(key, { key, name: x.brandName || x.brandEn, color: hashColor(key) })
-    return { ...x, oldPrice: null, brand: key }
+    return { ...x, oldPrice: x.oldPrice || null, brand: key }
   }
 
   function load(force = false) {
@@ -51,10 +51,11 @@ export const useCatalog = defineStore('catalog', () => {
     pending = Promise.all([
       getJSON('products.json'), getJSON('categories.json'),
       getJSON('makro-products.json', true), getJSON('makro-categories.json', true),
+      getJSON('china-products.json', true),
     ])
-      .then(([p, c, mp, mc]) => {
+      .then(([p, c, mp, mc, cp]) => {
         brandMeta.clear()
-        raw.value = [...p.map(fromSM), ...mp.map(fromMakro)].map((item) => {
+        raw.value = [...cp.map(fromMakro), ...p.map(fromSM), ...mp.map(fromMakro)].map((item) => {
           item.pct = discountPct(item)
           item.q = norm(`${item.name} ${item.nameEn || ''} ${brandMeta.get(item.brand)?.name || ''}`)
           return item

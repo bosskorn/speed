@@ -6,7 +6,7 @@ import { useCatalog } from '@/stores/catalog'
 import { useCart } from '@/stores/cart'
 import { shop } from '@/config/shop'
 import { BULK_TIERS, GROUP_EXTRA_PCT, bulkPctForQty, tierPrice, groupRoomsFor } from '@/utils/groupBuy'
-import { getStoreBadge } from '@/utils/storeBadge'
+import { getStoreBadge, isSponsoredProduct, getOriginInfo } from '@/utils/storeBadge'
 import ProductCard from '@/components/ProductCard.vue'
 import PriceTag from '@/components/PriceTag.vue'
 import CountDown from '@/components/CountDown.vue'
@@ -33,6 +33,8 @@ const groupPrice = computed(() => (p.value ? tierPrice(p.value.price, qty.value,
 const activePrice = computed(() => (groupActive.value ? groupPrice.value : soloPrice.value))
 const groupInfo = computed(() => groupRoomsFor(props.id))
 const storeBadge = computed(() => getStoreBadge(p.value))
+const isAd = computed(() => isSponsoredProduct(p.value))
+const origin = computed(() => getOriginInfo(p.value))
 
 const addSolo = () => {
   cart.add(p.value, qty.value, groupActive.value)
@@ -64,12 +66,6 @@ const claim = (c) => { cart.claim(c.code); ElMessage.success(`เก็บคู
     <template #extra><el-button type="primary" round @click="router.push({ name: 'products' })">ดูสินค้าทั้งหมด</el-button></template>
   </el-result>
   <template v-else>
-    <el-breadcrumb separator="›" class="bc">
-      <el-breadcrumb-item :to="{ name: 'home' }">หน้าแรก</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ name: 'products', query: { cat: p.cat } }">{{ catalog.catName.get(p.cat) }}</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ name: 'products', query: { cat: p.cat, sub: p.sub } }">{{ catalog.catName.get(`${p.cat}/${p.sub}`) }}</el-breadcrumb-item>
-    </el-breadcrumb>
-
     <div class="detail">
       <div class="gallery">
         <div class="main-img"><img :src="images[imgIdx]" :alt="p.name" referrerpolicy="no-referrer" /></div>
@@ -103,7 +99,10 @@ const claim = (c) => { cart.claim(c.code); ElMessage.success(`เก็บคู
         </div>
 
         <h1><span v-if="brand" class="tag-mini solid">{{ brand.name }}</span> {{ p.name }}</h1>
-        <div class="sku muted">รหัสสินค้า {{ p.id }}</div>
+        <div class="sku muted">
+          <span>รหัสสินค้า {{ p.id }}</span>
+          <span v-if="isAd" class="ad-tag">โฆษณา · สินค้าโปรโมท</span>
+        </div>
 
         <!-- ยืนยันตัวตนร้านค้า (Official vs ร้านค้าทั่วไป) -->
         <div class="store-card" :class="{ official: storeBadge.isOfficial }">
@@ -158,11 +157,18 @@ const claim = (c) => { cart.claim(c.code); ElMessage.success(`เก็บคู
         </div>
 
         <div class="row"><span class="lbl">จำนวน</span><el-input-number v-model="qty" :min="1" :max="999" size="small" /></div>
-        <div class="row"><span class="lbl">จัดส่ง</span><span>ค่าส่ง ฿{{ shop.shippingFee }} · <b class="hl">ครบ ฿{{ shop.freeShippingOver.toLocaleString() }} ส่งฟรี</b></span></div>
+        <div class="row origin-row" :class="{ cn: origin.isOverseas }">
+          <span class="lbl">ส่งจาก</span>
+          <div>
+            <b>{{ origin.badge }} · {{ origin.fullLabel }}</b>
+            <small class="muted">{{ origin.eta }}</small>
+          </div>
+        </div>
+        <div class="row"><span class="lbl">ค่าส่ง</span><span>ค่าส่ง ฿{{ shop.shippingFee }} · <b class="hl">ครบ ฿{{ shop.freeShippingOver.toLocaleString() }} ส่งฟรี</b></span></div>
         <div class="row"><span class="lbl">บริการ</span>
           <span class="promises"><span v-for="t in shop.promises" :key="t"><el-icon color="var(--brand)"><CircleCheck /></el-icon>{{ t }}</span></span>
         </div>
-        <p class="muted small">ราคารวม VAT แล้ว · ออกใบกำกับภาษีได้ · ซื้อคนเดียวหรือแชร์กลุ่มก็ถูกลง</p>
+        <p class="muted small">ซื้อคนเดียวก็ได้ราคาถูก หรือแชร์กลุ่มเพื่อรับส่วนลดเพิ่ม</p>
       </div>
     </div>
 
@@ -205,7 +211,8 @@ const claim = (c) => { cart.claim(c.code); ElMessage.success(`เก็บคู
 .thumbs img.on { border-color: var(--brand); }
 h1 { font-size: 15.5px; margin: 8px 0 4px; line-height: 1.45; font-weight: 600; }
 h1 .tag-mini { vertical-align: 2px; font-size: 11px; height: 18px; }
-.sku { font-size: 11.5px; }
+.sku { font-size: 11.5px; display: flex; align-items: center; gap: 8px; }
+.ad-tag { background: #f0f2f5; color: #666; font-size: 10px; padding: 1px 6px; border-radius: 4px; }
 
 .store-card {
   margin-top: 8px;
@@ -271,6 +278,11 @@ h1 .tag-mini { vertical-align: 2px; font-size: 11px; height: 18px; }
 .join-btn { border: 0; background: linear-gradient(90deg, #f53f3f 0%, #ff6b35 100%); color: #fff; border-radius: 99px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex: none; }
 
 .row { display: flex; gap: 10px; align-items: center; padding: 6px 2px; font-size: 12.5px; }
+.origin-row { background: #f8f9fa; border-radius: 8px; padding: 8px 10px; margin: 4px 0; align-items: flex-start; }
+.origin-row.cn { background: #fff5f4; border: 1px solid #ffd6d2; }
+.origin-row b { display: block; font-size: 12.5px; }
+.origin-row.cn b { color: #cf1322; }
+.origin-row small { font-size: 11px; }
 .hl { color: var(--brand); }
 .promises { display: flex; gap: 8px; flex-wrap: wrap; } .promises span { display: inline-flex; gap: 3px; align-items: center; }
 .small { font-size: 11.5px; padding: 4px 2px 0; margin: 0; }

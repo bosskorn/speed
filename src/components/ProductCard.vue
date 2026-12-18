@@ -4,7 +4,7 @@ import { Plus } from '@element-plus/icons-vue'
 import { useCart } from '@/stores/cart'
 import { useCatalog } from '@/stores/catalog'
 import { tierPrice, groupRoomsFor } from '@/utils/groupBuy'
-import { getStoreBadge } from '@/utils/storeBadge'
+import { getStoreBadge, isSponsoredProduct, getOriginInfo } from '@/utils/storeBadge'
 import PriceTag from './PriceTag.vue'
 
 const props = defineProps({ p: { type: Object, required: true } })
@@ -13,6 +13,8 @@ const catalog = useCatalog()
 const groupPrice = computed(() => tierPrice(props.p.price, 1, true))
 const soldCount = computed(() => groupRoomsFor(props.p.id).sold)
 const storeBadge = computed(() => getStoreBadge(props.p))
+const isAd = computed(() => isSponsoredProduct(props.p))
+const origin = computed(() => getOriginInfo(props.p))
 const add = () => {
   cart.add(props.p)
   ElMessage.success({ message: 'เพิ่มลงตะกร้าแล้ว', duration: 1200 })
@@ -24,6 +26,7 @@ const add = () => {
     <router-link :to="{ name: 'product', params: { id: p.id } }" class="pic">
       <img :src="p.image" :alt="p.name" loading="lazy" referrerpolicy="no-referrer" />
       <span v-if="p.pct >= 5" class="off display">ลด {{ p.pct }}%</span>
+      <span v-if="isAd" class="ad-pill">โฆษณา</span>
       <span class="grp-tag display">ซื้อกลุ่ม ฿{{ groupPrice.toLocaleString('th-TH') }}</span>
     </router-link>
     <div class="info">
@@ -32,7 +35,8 @@ const add = () => {
       </router-link>
       <div class="tags">
         <span class="tag-mini" :class="storeBadge.isOfficial ? 'official' : 'general'">{{ storeBadge.isOfficial ? '✓ Official' : 'ร้านทั่วไป' }}</span>
-        <span class="tag-mini yellow">ยิ่งซื้อยิ่งถูก</span>
+        <span v-if="origin.isOverseas" class="tag-mini cn">{{ origin.badge }}</span>
+        <span v-else class="tag-mini yellow">ยิ่งซื้อยิ่งถูก</span>
         <span class="sold muted">ขายแล้ว {{ soldCount }}+</span>
       </div>
       <div class="row">
@@ -65,6 +69,18 @@ const add = () => {
   padding: 2px 7px;
   border-radius: 0 0 8px 0;
 }
+.ad-pill {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(21, 21, 22, .52);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 500;
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: .01em;
+}
 .grp-tag {
   position: absolute;
   left: 6px;
@@ -91,6 +107,7 @@ const add = () => {
 .tags { display: flex; align-items: center; gap: 4px; min-height: 16px; overflow: hidden; height: 16px; }
 .tag-mini.official { background: #165dff; color: #fff; border: 0; font-weight: 700; }
 .tag-mini.general { background: #f0f2f5; color: #58595b; border: 0; }
+.tag-mini.cn { background: #fff1f0; color: #cf1322; border: 1px solid #ffa39e; font-weight: 600; }
 .sold { font-size: 10.5px; margin-left: auto; white-space: nowrap; }
 .row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 2px; }
 .add {

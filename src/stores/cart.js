@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { shop } from '@/config/shop'
 import { tierPrice } from '@/utils/groupBuy'
+import { getOriginInfo } from '@/utils/storeBadge'
 
 const KEY = 'buddytook.cart.v1'
 const ORDERS = 'buddytook.orders.v1'
@@ -38,12 +39,14 @@ export const useCart = defineStore('cart', () => {
       l.isGroup = l.isGroup || isGroup
       l.price = tierPrice(l.basePrice, l.qty, l.isGroup)
     } else {
+      const origin = getOriginInfo(p)
       lines.value.push({
         id: p.id,
         name: p.name,
         basePrice: base,
         price: tierPrice(base, qty, isGroup),
         isGroup,
+        isOverseas: origin.isOverseas,
         image: p.image,
         qty,
       })

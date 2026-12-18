@@ -26,6 +26,7 @@ const banners = computed(() => [
 
 const quickCats = computed(() => catalog.categories.slice(0, 10))
 const deals = computed(() => catalog.deals)
+const chinaItems = computed(() => catalog.products.filter((p) => p.source === 'china'))
 const brands = computed(() => catalog.brands.slice(0, 12).map((b) => ({ ...b, img: top({ brand: b.key }, 1)[0]?.image })))
 
 const feedSize = ref(20)
@@ -85,6 +86,25 @@ const feed = computed(() => {
         <router-link v-for="p in deals" :key="p.id" :to="{ name: 'product', params: { id: p.id } }" class="deal">
           <div class="d-pic">
             <img :src="p.image" :alt="p.name" loading="lazy" referrerpolicy="no-referrer" />
+            <span class="d-off display">-{{ p.pct }}%</span>
+            <span class="d-grp display">กลุ่ม ฿{{ tierPrice(p.price, 1, true).toLocaleString('th-TH') }}</span>
+          </div>
+          <div class="d-name">{{ p.name }}</div>
+          <PriceTag :value="p.price" :old="p.oldPrice" size="sm" />
+        </router-link>
+      </div>
+    </section>
+
+    <!-- ===== สินค้านำเข้าจากจีน 10 รายการ ===== -->
+    <section v-if="chinaItems.length" class="section panel">
+      <div class="section-head">
+        <h2>🇨🇳 สินค้านำเข้าจากจีน</h2>
+        <span class="muted">ส่งตรงจากจีน 5–9 วัน</span>
+      </div>
+      <div class="china-row">
+        <router-link v-for="p in chinaItems" :key="p.id" :to="{ name: 'product', params: { id: p.id } }" class="deal">
+          <div class="d-pic">
+            <img :src="p.image" :alt="p.name" loading="lazy" />
             <span class="d-off display">-{{ p.pct }}%</span>
             <span class="d-grp display">กลุ่ม ฿{{ tierPrice(p.price, 1, true).toLocaleString('th-TH') }}</span>
           </div>
@@ -174,6 +194,8 @@ const feed = computed(() => {
 .deals-head .more { margin-left: auto; color: #fff; font-size: 12px; display: flex; align-items: center; gap: 2px; }
 .deals-row { display: grid; grid-auto-flow: column; grid-auto-columns: 31%; gap: 8px; overflow-x: auto; padding: 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .deals-row::-webkit-scrollbar { display: none; }
+.china-row { display: grid; grid-auto-flow: column; grid-auto-columns: 31%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.china-row::-webkit-scrollbar { display: none; }
 .deal { scroll-snap-align: start; display: flex; flex-direction: column; gap: 4px; }
 .d-pic { position: relative; aspect-ratio: 1; background: #f8f8f8; border-radius: 8px; overflow: hidden; }
 .d-pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; padding: 4px; }
