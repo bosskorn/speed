@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบโทรตามพัสดุ</title>
+<meta name="claude:search" content="Thai-language auto dialer for couriers that calls customers who refused or missed a TikTok Shop delivery. Staff import failed parcels, watch calls move along conveyor belts, ask why the customer said no, offer same-day redelivery, and close each parcel before the daily cutoff. Yellow depot look with cardboard boxes piled by status. Opens on a simulated demo. Also known as failed delivery recovery, COD refusal follow-up, call center dashboard.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151411);--ink:light-dark(#151411,#f5f1e6);--mute:light-dark(#5d584c,#b5ae9c);--line:light-dark(#d8d3c5,#3b382f);--fill:light-dark(#f4f1e8,#211f1a);--yel:#ffc81f;--blk:#151411;--blue:light-dark(#1546c8,#8fabff);--red:light-dark(#c9240c,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai","Noto Sans Thai",sans-serif;overflow-x:clip}
+.w{max-width:1360px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}h1,h2,h3,b,nav,button,.btn{font-family:"Kanit","IBM Plex Sans Thai",sans-serif;font-weight:500}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.2}h2{font-size:23px;line-height:1.35}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{font-family:"Kanit",sans-serif;font-weight:400;min-height:44px;padding:8px 16px;border:1.5px solid currentColor;border-radius:4px;background:none;cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.blk{background:var(--blk);color:#fff;border-color:var(--blk)}.blk:hover{background:#3a372e}
+main .blk:not(.hub .blk),dialog .blk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lnk{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding-inline:8px}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;background:var(--bg);border:1.5px solid var(--line);border-radius:4px}
+textarea{line-height:1.6}label{display:block;font-size:15px;color:var(--mute)}label>*{margin-top:4px;color:var(--ink);font-size:16px}
+small,.m{color:var(--mute);font-size:14px;font-family:"IBM Plex Sans Thai",sans-serif;font-weight:400}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.sp{justify-content:space-between}.end{justify-content:flex-end}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{background:var(--blk);color:#fff}.top .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px}.top strong{font:500 18px Kanit,sans-serif;padding-block:10px}
+nav{display:flex;overflow-x:auto}nav a{flex:none;padding:13px 14px;color:#cfc9b8;text-decoration:none}nav a[aria-current]{background:var(--yel);color:var(--blk)}
+#mode{background:var(--fill)}#mode .w{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding-block:8px;font-size:15px}#mode p{flex:1 1 300px}
+.hub{background:var(--yel);color:var(--blk);padding-block:26px 34px}
+.hub .hd{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end;margin-bottom:24px}.hd p{font-size:17px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1.45fr);gap:26px;align-items:end}
+.fl.real{align-items:start;grid-template-columns:minmax(0,.7fr) minmax(0,2.8fr) minmax(0,1.2fr)}.fl.real .pl{min-height:0}
+.pl{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.out .pl{min-height:88px}.out{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.pw>button{width:100%;border:0;border-top:4px solid var(--blk);border-radius:0;padding:6px 0 0;display:block;text-align:start;font-size:15px;line-height:1.35}.pw b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pw>button:hover{background:none;text-decoration:underline}.pl small{color:#4a4022}
+.bx{display:block;background-size:var(--z) var(--z)}
+.b-wait{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23a4672d' d='M1 1h18v18H1z'/%3E%3Cpath fill='%23c78a4c' d='M1 1h18v5H1z'/%3E%3Cpath fill='%23f3dcb4' d='M8 1h4v9H8z'/%3E%3C/svg%3E")}
+.b-go{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%231546c8' d='M1 1h18v18H1z'/%3E%3Cpath fill='%234470ea' d='M1 1h18v5H1z'/%3E%3Cpath fill='%23fff' d='M8 1h4v9H8z'/%3E%3C/svg%3E")}
+.b-done{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23151411' d='M1 1h18v18H1z'/%3E%3Cpath d='m5 10 4 4 7-8' fill='none' stroke='%23ffc81f' stroke-width='3'/%3E%3C/svg%3E")}
+.b-staff{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23c9240c' d='M1 1h18v18H1z'/%3E%3Cpath fill='%23fff' d='M8.500 4h3v8h-3zm0 10h3v3h-3z'/%3E%3C/svg%3E")}
+.b-back{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff' stroke='%23151411' stroke-width='2' d='M2 2h16v16H2z'/%3E%3Cpath d='m6 6 8 8m0-8-8 8' stroke='%23151411' stroke-width='2'/%3E%3C/svg%3E")}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);font-size:14px;padding-bottom:4px}
+.belt{display:block;position:relative;width:100%;height:46px;min-height:46px;margin-bottom:7px;padding:0;border:0;border-radius:23px;background:var(--blk) repeating-linear-gradient(90deg,#0000 0 25px,#34312a 25px 27px);overflow:hidden}.belt:hover{background-color:#2b2820}
+.box{position:absolute;left:0;top:5px;width:25%;height:36px;background:linear-gradient(#c78a4c 0 9px,#b57739 9px);color:var(--blk);border-radius:2px;display:flex;flex-direction:column;justify-content:center;padding:0 10px;text-align:start;line-height:1.15;transition:left .55s ease-in-out;overflow:hidden;white-space:nowrap}
+.box b{font-size:14px}.box small{font-size:13px;color:inherit;font-variant-numeric:tabular-nums}
+.box.off{opacity:0;transition:none}.box.s0{background:#5d5545;color:#fff}.box.pick{outline:3px solid #fff;outline-offset:-3px}
+.o-today{background:#1546c8;color:#fff}.o-back{background:#fff}.o-staff,.o-dnc{background:#c9240c;color:#fff}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:26px;background:#fff;color:var(--blk);border-radius:4px;padding:20px 24px;margin-top:28px}
+.tag .ph{font:500 clamp(24px,3vw,34px)/1.2 Kanit,sans-serif;font-variant-numeric:tabular-nums}.tag>p:first-child{font-size:14px;color:#5d584c}
+.tag dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin-top:10px;padding-top:10px;border-top:2px solid var(--blk);font-size:15px}.tag dt{color:#5d584c}.tag dd{font-weight:500;overflow-wrap:anywhere}
+.talk{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-height:200px}.talk p{padding:9px 14px;border-radius:4px 14px 14px;background:#f4f1e8;max-width:62ch;font-size:15px}.talk .them{align-self:flex-end;background:var(--blk);color:#fff;border-radius:14px 4px 14px 14px}.talk .sys{background:none;padding-inline:0;color:#5d584c}
+.desk,.desk0{background:#fff;color:var(--blk);border-radius:4px;padding:20px 22px}.desk0>*{margin-bottom:10px}.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px}.desk .row{margin-top:14px;align-items:end}.desk .row label{flex:1 1 180px}
+.desk input{background:#fff;color:#151411;border-color:#bdb6a2;color-scheme:light}.desk label{color:#5d584c}.desk h3{margin-top:12px}
+blockquote{margin:0 0 12px;padding:12px 14px;background:#f4f1e8;border-radius:4px;font-size:15px}
+.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin-top:6px}.outs button{padding-inline:6px;line-height:1.2}.yes{background:#1546c8;color:#fff;border-color:#1546c8}.yes:hover{background:#0f389f}
+main section .desk0:not(.hub .desk0){background:var(--fill);color:var(--ink);margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;padding-block:34px 64px}
+.work{list-style:none}.work li{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}.work .why{color:var(--red);font-size:15px}.work li>div:first-child{flex:1 1 230px}
+.br{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);align-items:center;margin-block:8px;position:relative}.br span{line-height:1.25;padding-inline-end:12px}.br i{grid-column:2;grid-row:1;height:26px;background:var(--ink)}.br i.hard{background:var(--red)}.br i.go{background:var(--blue)}.br{grid-template-columns:minmax(0,10.5em) minmax(0,1fr) auto}.br b{padding-inline-start:10px;min-width:2.4em;text-align:end}
+.pg{padding-block:28px 64px}.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-block:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-weight:500;font-size:14px;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--ink)}td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}td b{font-weight:500}td.act{text-align:end;white-space:nowrap}td button{padding-inline:10px;margin-inline-start:4px}
+.st{display:inline-block;padding:1px 9px;border-radius:3px;font-size:14px;background:var(--fill)}.g-go{background:#1546c8;color:#fff}.g-done{background:var(--ink);color:var(--bg)}.g-staff{background:#c9240c;color:#fff}.g-call{background:var(--yel);color:var(--blk)}.g-back,.g-closed{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 32px;margin-top:14px}.sb{display:flex;height:22px;background:var(--fill);margin-block:6px}.sb i{height:100%;background-image:none}.sb .b-done{background:var(--ink)}.sb .b-go{background:#1546c8}.sb .b-back{background:var(--red)}.zn p{font-size:14px;color:var(--mute)}
+#cfg{display:grid;gap:18px;margin-top:18px}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.f4{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}#cfg>.blk{justify-self:start}
+dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);border:0;border-radius:6px;padding:0}dialog::backdrop{background:#000a}dialog form{display:grid;gap:14px;padding:clamp(18px,4vw,30px)}.err{color:var(--red)}
+#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--blk);color:#fff;border-radius:4px;padding:8px 18px;display:flex;gap:12px;align-items:center;min-height:48px;z-index:9;box-shadow:0 0 0 2px #ffc81f}#toast button{border:0;color:var(--yel);padding-inline:4px}
+@media(max-width:900px){.fl,.fl.real,.desk{grid-template-columns:minmax(0,1fr)}.two,.lab{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:repeat(4,1fr);gap:12px}.out .pw b{font-size:26px}.out .pw button{font-size:13px}}
+@media(max-width:680px){.top strong{flex:1 0 100%;padding-bottom:0}nav a{padding-inline:11px}.out{grid-template-columns:1fr 1fr}.out .pl{min-height:40px}.tools{grid-template-columns:1fr 1fr}.tools>:first-child{grid-column:1/-1}.box{padding-inline:6px}.br{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}td.act{text-align:start;white-space:normal}td.act button{margin:0 4px 4px 0}}
+@media(prefers-reduced-motion:reduce){.box{transition:none}}
+</style></head><body>
+<div class="top"><div class="w"><strong>ระบบโทรตามพัสดุ</strong><nav aria-label="เมนูหลัก"><a href="#live">โทรวันนี้</a><a href="#parcels">พัสดุ</a><a href="#report">สรุปผล</a><a href="#script">บทโทร</a></nav></div></div>
+<div id="mode"><div class="w"><p id="modeT">กำลังเปิดระบบ</p><span class="row" id="modeB"></span></div></div>
+<main>
+<section id="v-live"><div class="hub"><div class="w">
+ <div class="hd"><div><h1 id="h-title">กำลังเปิดระบบ</h1><p id="h-sub"></p></div><span id="h-btn"></span></div>
+ <div class="fl" id="fl"><div class="pw" id="p-wait" data-w></div><div id="h-mid"></div><div class="out"><div class="pw" id="p-go" data-w></div><div class="pw" id="p-done" data-w></div><div class="pw" id="p-staff" data-w></div><div class="pw" id="p-back" data-w></div></div></div>
+ <div id="ticket"></div></div></div>
+ <div class="w two"><div><h2>เจ้าหน้าที่ต้องจัดการ</h2><div id="work"></div></div><div><h2>ทำไมลูกค้าไม่รับ</h2><div id="whys"></div></div></div></section>
+<section id="v-parcels" class="w pg" hidden><div class="row sp"><h2>พัสดุ <span class="m" id="p-count"></span></h2><span class="row"><button data-a="many">ปิดงานหลายชิ้น</button><button class="blk" data-a="import">นำเข้าพัสดุ</button></span></div>
+ <div class="tools"><label>ค้นหา<input id="q-text" type="search" placeholder="ชื่อ เบอร์ เลขพัสดุ หรือคำสั่งซื้อ"></label><label>สถานะ<select id="q-stage"></select></label><label>พื้นที่<select id="q-zone"></select></label></div><div id="p-table"></div></section>
+<section id="v-report" class="w pg" hidden><div class="row sp"><label>ช่วงเวลา<select id="q-span"><option value="">วันนี้</option><option value="7">7 วันล่าสุด</option><option value="all">ทั้งหมด</option></select></label><button id="r-csv" data-a="csv" hidden>ดาวน์โหลด CSV</button></div>
+ <h1 id="r-head" style="margin-top:18px"></h1><p id="r-sub"></p><div class="two" style="padding-bottom:30px"><div><h2>ผลการโทร</h2><div id="r-out"></div></div><div><h2>เหตุผลที่ไม่รับ</h2><div id="r-why"></div></div></div><h2>แยกตามพื้นที่</h2><div class="zones" id="r-zone"></div></section>
+<section id="v-script" class="w pg" hidden><h2>บทโทรตามสาเหตุที่ส่งไม่สำเร็จ</h2><div id="s-form"></div></section>
+</main>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+// ตัวเชื่อมระหว่างเบราว์เซอร์กับ Rust (app.wasm): ส่งเหตุการณ์เข้าไป แล้วทำตามคำสั่งที่ได้กลับมา
+{
+const $=i=>document.getElementById(i),dlg=$('dlg'),enc=new TextEncoder,dec=new TextDecoder;
+const store={local:()=>localStorage,session:()=>sessionStorage};
+const get=(k,n)=>{try{return store[k]().getItem(n)}catch{return null}},put=(k,n,v)=>{try{v==null?store[k]().removeItem(n):store[k]().setItem(n,v)}catch{}};
+let rust,db=null,files=null,last=null,tt,subbed=false;
+const vals=r=>Object.fromEntries([...r.querySelectorAll('input:not([type=file]),select,textarea')].filter(e=>e.id).map(e=>[e.id,e.value]));
+function send(ev){if(!rust)return;const b=enc.encode(JSON.stringify({now:Date.now(),...ev})),p=rust.alloc(b.length);new Uint8Array(rust.memory.buffer,p,b.length).set(b);
+  const q=rust.handle(p,b.length),out=JSON.parse(dec.decode(new Uint8Array(rust.memory.buffer,q,rust.out_len()).slice()));for(const[c,...a]of out)DO[c](...a)}
+const toast=(m,undo)=>{const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='เลิกทำ';b.onclick=()=>{t.hidden=true;send({t:'click',d:undo})};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:4500)};
+const chain={};
+const DO={
+  view(_,v){for(const x of['live','parcels','report','script'])$('v-'+x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');size()},
+  text(i,v){const e=$(i);if(e)e.textContent=v},
+  html(i,v){const e=$(i);if(!e)return;const old=vals(e);e.innerHTML=v;for(const k of['d-note','d-cb'])if(old[k]&&$(k)&&e.contains($(k)))$(k).value=old[k];if(i==='h-mid')$('fl').classList.toggle('real',!e.querySelector('.belt'))},
+  left(i,v){const e=$(i);if(e)e.style.left=v},class(i,v){const e=$(i);if(e)e.className=v},show(i,v){$(i).hidden=!v},toast,
+  dialog(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal()},close(){dlg.close()},hash(v){location.hash=v},top(){scrollTo(0,0)},store:put,
+  copy(v){navigator.clipboard.writeText(v).then(()=>{toast('คัดลอกเบอร์แล้ว');send({t:'click',d:{a:'dial'}})},()=>toast('คัดลอกไม่ได้ เลือกเบอร์แล้วคัดลอกเอง'))},
+  say(v){const s=window.speechSynthesis;if(!s)return toast('เบราว์เซอร์นี้อ่านออกเสียงไม่ได้');const u=new SpeechSynthesisUtterance(v),all=s.getVoices(),th=all.find(x=>x.lang.startsWith('th'));u.lang='th-TH';if(th)u.voice=th;else if(all.length)toast('เครื่องนี้ไม่มีเสียงอ่านภาษาไทย');s.cancel();s.speak(u)},
+  async save(filename,data){try{await files.save({filename,data})}catch(e){if(e?.code!=='declined')toast('ดาวน์โหลดไม่สำเร็จ ลองอีกครั้ง')}},
+  // เขียนทีละรายการต่อเอกสาร และลองซ้ำหนึ่งครั้งเมื่อระบบไม่ว่าง
+  db(op,path,data,k){const run=()=>op==='delete'?db.doc(path).delete():db.doc(path)[op](data);chain[path]=(chain[path]||Promise.resolve()).then(async()=>{let r;try{try{r=await run()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(f=>setTimeout(f,600+Math.random()*700));r=await run()}send({t:'done',k,ok:true,got:!!r?.acquired})}catch(e){send({t:'done',k,ok:false,code:e?.code||''})}})},
+  sub(){if(subbed||!db)return;subbed=true;const cols=['conf','parcels','logs','nocall'],got=new Set(),slow=setTimeout(()=>toast('เชื่อมต่อข้อมูลช้ากว่าปกติ กำลังลองต่อ'),10000);
+    for(const col of cols)db.collection(col).onSnapshot(q=>{got.add(col);if(got.size===cols.length)clearTimeout(slow);send({t:'snap',col,ready:got.size===cols.length,docs:q.docs.filter(d=>d.exists).map(d=>({id:d.id,data:d.data()}))})},()=>{clearTimeout(slow);toast('ขาดการเชื่อมต่อกับข้อมูล โหลดหน้านี้ใหม่เพื่อทำงานต่อ')})}
+};
+const size=()=>{const w={};for(const e of document.querySelectorAll('[data-w]'))if(e.clientWidth)w[e.id]=e.clientWidth;if(Object.keys(w).length)queueMicrotask(()=>send({t:'size',w}))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='close')return dlg.close();if(['import','many','edit'].includes(b.dataset.a))last={...b.dataset};send({t:'click',d:{...b.dataset},v:vals(b.closest('form')||$('h-mid'))})});
+document.addEventListener('input',e=>{if(/^q-|^f-raw$/.test(e.target.id))send({t:'input',id:e.target.id,v:e.target.value})});
+document.addEventListener('submit',e=>{e.preventDefault();send({t:'submit',form:e.target.dataset.form,v:vals(e.target)})});
+dlg.addEventListener('change',async e=>{const f=e.target.id==='f-file'&&e.target.files[0];if(!f)return;const b=await f.arrayBuffer();if(new Uint8Array(b,0,Math.min(2,b.byteLength)).join()==='80,75')return $('f-sum').textContent='ไฟล์นี้เป็น Excel ให้บันทึกเป็น CSV ก่อน หรือคัดลอกตารางมาวาง';let t=dec.decode(b);if(t.includes('\ufffd'))t=new TextDecoder('windows-874').decode(b);$('f-raw').value=t;send({t:'input',id:'f-raw',v:t})});
+dlg.addEventListener('close',()=>last=null);
+addEventListener('hashchange',()=>{send({t:'nav',view:location.hash.slice(1)});scrollTo(0,0)});addEventListener('resize',size);
+const hot=window.claude?.hot;hot?.snapshot(()=>({last:dlg.open?last:null,dlg:dlg.open?vals(dlg):null,cfg:$('cfg')?vals($('cfg')):null}));
+const back=d=>{if(d?.last){send({t:'click',d:d.last});for(const[k,v]of Object.entries(d.dlg||{}))if($(k))$(k).value=v;if($('f-raw'))send({t:'input',id:'f-raw',v:$('f-raw').value})}if(d?.cfg&&$('cfg'))for(const[k,v]of Object.entries(d.cfg))if($(k))$(k).value=v};
+(async()=>{
+  try{const r=await fetch('app.wasm');if(!r.ok)throw Error(r.status);rust=(await WebAssembly.instantiate(await r.arrayBuffer(),{})).instance.exports}
+  catch(e){console.error(e);$('h-title').textContent='เปิดระบบไม่สำเร็จ';$('h-sub').textContent='โหลดหน้านี้ใหม่ หรือลองเบราว์เซอร์รุ่นล่าสุด';$('modeT').textContent='';return}
+  const tab=get('session','tt-tab')||Math.random().toString(36).slice(2,8),demo=get('session','tt-demo');put('session','tt-tab',tab);
+  send({t:'init',off:-new Date().getTimezoneOffset(),tab,view:location.hash.slice(1),hint:get('local','tt-real')&&!demo&&window.claude?.use?'real':'',cur:get('session','tt-cur')});
+  let prev=performance.now();setInterval(()=>{const n=performance.now();send({t:'tick',dt:Math.round(n-prev)});prev=n},700);
+  hot?.ready?hot.ready(back):back(hot?.data);
+  const use=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
+  use('downloads').then(f=>{files=f||null;if(f)caps()});let ready=false,started=false;const caps=()=>{if(ready)send({t:'caps',db:db?'ok':'none',files:!!files,started,demo:!!get('session','tt-demo')})};
+  db=await use('db')||null;if(db)try{started=(await db.doc('conf/main').get()).exists}catch{}ready=true;caps();
+})();
+}
+</script></body></html>
