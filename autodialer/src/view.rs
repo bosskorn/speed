@@ -60,7 +60,7 @@ fn live(a: &mut App) {
     a.put("html", "h-btn", btn);
     let w = |k: &str| a.w.get(k).copied().unwrap_or(200);
     let later = g(Stage::Later);
-    let items = [("p-wait", wait, "b-wait", 236, if later > 0 { format!("รอโทร รวมรอโทรซ้ำ {}", num(later as i64)) } else { "รอโทร".into() }, "wait"), ("p-go", g(Stage::Go), "b-go", 84, "รอส่งวันนี้".into(), "go"), ("p-done", g(Stage::Done), "b-done", 84, "ส่งสำเร็จ".into(), "done"), ("p-staff", g(Stage::Staff), "b-staff", 84, "เจ้าหน้าที่ต้องจัดการ".into(), "staff"), ("p-back", back, "b-back", 84, "ไม่รับ คืนร้าน".into(), "back")];
+    let items = [("p-wait", wait, "b-wait", 236, if later > 0 { format!("รอโทร รวมรอโทรซ้ำ {}", num(later as i64)) } else { "รอโทร".into() }, "wait"), ("p-go", g(Stage::Go), "b-go", 84, "รอส่งวันนี้".into(), "go"), ("p-done", g(Stage::Done), "b-done", 84, "ส่งสำเร็จ".into(), "done"), ("p-staff", g(Stage::Staff), "b-staff", 84, "เจ้าหน้าที่ต้องจัดการ".into(), "staff"), ("p-back", back, "b-back", 84, "คืนร้าน".into(), "back")];
     let hs: Vec<_> = items.iter().map(|(id, n, c, m, l, k)| (*id, format!("<div class=pl>{}</div><button data-a=goto data-id={k}><b>{}</b> {l}</button>", pile(*n, w(id), *m, c), num(*n as i64)))).collect();
     for (id, h) in hs { a.put("html", id, h) }
     if a.is_demo { belts(a, t) } else { desk(a, t) }
@@ -91,10 +91,10 @@ fn belts(a: &mut App, t: i64) {
             let ph = phase(c, t); let cf = &a.demo.cfg; let mut m = String::new();
             let mut say = |who: &str, x: &str| { let _ = write!(m, "<p class={who}>{}</p>", esc(x)); };
             if ph == 0 { say("sys", "กำลังรอปลายสายรับ") } else { say("us", &cf.script(p)) }
-            if !c.r.is_empty() && ph >= 2 { say("them", "กด 2 ยืนยันไม่รับ"); say("us", &cf.ask); }
+            if !c.r.is_empty() && ph >= 2 { say("them", "กด 2 ยังไม่รับ"); say("us", &cf.ask); }
             if ph == 3 {
-                if !c.r.is_empty() { let i = ["notmine", "wrong", "late", "mind", "cash", "away"].iter().position(|x| *x == c.r).unwrap_or(0) + 1; say("them", &format!("กด {i} {}", why(&c.r))); if !WHYS.iter().any(|w| w.0 == c.r && w.2) { say("us", &cf.offer) } }
-                if c.r.is_empty() || !WHYS.iter().any(|w| w.0 == c.r && w.2) { say("them", match c.o.as_str() { "today" => "กด 1 รับสินค้าวันนี้", "back" => "กด 2 ยืนยันส่งคืนร้าน", "staff" => "กด 3 คุยกับเจ้าหน้าที่", _ => "กด 9 ไม่ต้องโทรมาอีก" }) }
+                if !c.r.is_empty() { let i = ["notmine", "wrong", "late", "mind", "cash", "away"].iter().position(|x| *x == c.r).unwrap_or(0) + 1; say("them", &format!("กด {i} {}", why(&c.r))); if !returnable(&c.r) { say("us", &cf.offer) } }
+                if c.r.is_empty() || !returnable(&c.r) { say("them", match c.o.as_str() { "today" => "กด 1 รับสินค้าวันนี้", "staff" => "กด 3 คุยกับเจ้าหน้าที่", _ => "กด 9 ไม่ต้องโทรมาอีก" }) }
             }
             format!("<div class=lab><div>{}</div><div class=talk>{m}</div></div>", tag(p, &format!("สาย {}", c.l + 1)))
         }
@@ -112,8 +112,9 @@ fn desk(a: &mut App, t: i64) {
         Some(p) => {
             let n = a.real.hist.get(&p.id).map_or("โทรครั้งแรก".to_string(), |h| format!("โทรแล้ว {} ครั้ง ล่าสุด{}", h.n, label(&OUTS, &h.out)));
             let mut h = format!("<div class=desk><div>{}<div class=row><a class='btn blk' id=dial data-a=dial href='tel:{}'>โทรออก</a><button data-a=copy>คัดลอกเบอร์</button><button data-a=skip {dis}>ข้าม</button></div></div><div><blockquote>{}</blockquote><div class=outs><button class=yes data-a=fin data-o=today {dis}>รับวันนี้</button><button data-a=fin data-o=staff {dis}>ต้องคุยต่อ</button></div><h3>ไม่รับ เพราะ</h3><div class=outs>", tag(p, &n), esc(&p.phone), esc(&a.real.cfg.script(p)));
-            for w in WHYS { let _ = write!(h, "<button data-a=fin data-o=back data-r={} {dis}>{}</button>", w.0, w.1); }
-            h += "</div><h3>ไม่ได้คุย</h3><div class=outs>";
+            for w in WHYS { let _ = write!(h, "<button data-a=fin data-o={} data-r={} {dis}>{}</button>", if w.2 { "back" } else { "staff" }, w.0, w.1); }
+            let _ = write!(h, "</div><blockquote style='margin-top:10px'>ถ้าไม่ใช่ “ไม่ได้สั่ง” หรือ “ของเสียหาย” ให้ย้ำก่อนบันทึก: {}</blockquote>", esc(&a.real.cfg.fill(&a.real.cfg.offer, p)));
+            h += "<h3>ไม่ได้คุย</h3><div class=outs>";
             for o in ["no", "busy", "off", "bad", "dnc"] { let _ = write!(h, "<button data-a=fin data-o={o} {dis}>{}</button>", label(&OUTS, o)); }
             let (y, m, d) = civil(t.div_euclid(DAY));
             let _ = write!(h, "</div><label>บันทึก<input id=d-note maxlength=300></label><div class=row><label>นัดโทรใหม่<input id=d-cb type=datetime-local value='{y}-{m:02}-{d:02}T{}'></label><button data-a=fin data-o=cb {dis}>บันทึกนัด</button></div></div></div>", hm((t + 60 * MIN).min(t.div_euclid(DAY) * DAY + DAY - MIN)));
@@ -138,7 +139,7 @@ fn work(a: &mut App, t: i64) {
     x.sort_by_key(|p| rank(p));
     let n = x.len(); let mut o = String::new();
     for p in x.iter().take(5) {
-        let why_ = s.hist.get(&p.id).map_or("ห้ามโทรเบอร์นี้".to_string(), |h| match h.out.as_str() { "staff" | "bad" | "dnc" => label(&OUTS, &h.out).into(), _ => format!("โทรครบ {} ครั้งแล้วไม่ติด", h.n) });
+        let why_ = s.hist.get(&p.id).map_or("ห้ามโทรเบอร์นี้".to_string(), |h| match h.out.as_str() { "staff" if !h.why.is_empty() => format!("ยังไม่รับ: {}", why(&h.why)), "staff" | "bad" | "dnc" => label(&OUTS, &h.out).into(), _ => format!("โทรครบ {} ครั้งแล้วไม่ติด", h.n) });
         let _ = write!(o, "<li><div><h3>{}</h3><p><span class=num>{}</span> · {} · {} บาท</p><p class=why>{}</p></div><div class=row><button data-a=agree data-id='{id}'>รับวันนี้</button><button data-a=refuse data-id='{id}'>คืนร้าน</button></div></li>", esc(&p.name), tel(&p.phone), esc(&p.zone), num(p.cod), why_, id = esc(&p.id));
     }
     let h = if n == 0 { "<p class=m>ไม่มีงานค้างให้เจ้าหน้าที่</p>".into() } else { format!("<ul class=work>{o}</ul>{}", if n > 5 { format!("<button class=lnk data-a=goto data-id=staff>ดูทั้งหมด {} ชิ้น</button>", num(n as i64)) } else { String::new() }) };
@@ -153,7 +154,7 @@ fn reasons(a: &App, from: i64) -> Vec<(String, i64, &'static str)> {
     v.sort_by_key(|x| -x.1); v
 }
 fn whys(a: &mut App, from: i64) {
-    let v = reasons(a, from); let h = if v[0].1 == 0 { "<p class=m>ยังไม่มีคำตอบจากลูกค้าวันนี้</p>".into() } else { bars(&v) + "<p class=m>แถบแดงคือเหตุผลที่ลูกค้ามีสิทธิ์ปฏิเสธ ระบบจะไม่เสนอส่งซ้ำ</p>" };
+    let v = reasons(a, from); let h = if v[0].1 == 0 { "<p class=m>ยังไม่มีคำตอบจากลูกค้าวันนี้</p>".into() } else { bars(&v) + "<p class=m>แถบแดงคือเหตุผลที่คืนร้านได้ เหตุผลอื่นระบบย้ำว่าไม่รับตีกลับ แล้วส่งต่อเจ้าหน้าที่</p>" };
     a.put("html", "whys", h)
 }
 fn opts(first: &str, xs: &[(String, String)], cur: &str) -> String { xs.iter().fold(format!("<option value=''>{first}</option>"), |mut o, (k, l)| { let _ = write!(o, "<option value='{}' {}>{}</option>", esc(k), if k == cur { "selected" } else { "" }, esc(l)); o }) }
@@ -207,8 +208,8 @@ fn script(a: &mut App) {
     let c = &a.s().cfg;
     let area = |id: &str, k: usize, l: &str, v: &str, r: usize| format!("<div><label>{l}<textarea id={id} rows={r} maxlength=900>{}</textarea></label><button type=button class=lnk data-a=say data-id={k}>ฟังเสียงอ่าน</button></div>", esc(v));
     let inp = |id: &str, l: &str, ty: &str, v: &str| format!("<label>{l}<input id={id} type={ty} required value='{}'></label>", esc(v));
-    let h = format!("<form id=cfg data-form=cfg><div class=flow>{}{}{}</div><h2>ถ้าลูกค้ากดไม่รับ</h2><div class=flow>{}{}</div><p class=m>ใช้ {{ชื่อ}} {{ขนส่ง}} {{เลขท้าย}} {{ยอด}} {{สินค้า}} แทนข้อมูลของแต่ละชิ้น ถ้าลูกค้าบอกว่าไม่ได้สั่ง หรือของเสียหายไม่ตรง ระบบจะข้ามข้อเสนอและส่งเรื่องคืนร้านทันที</p><h2>กติกาการโทร</h2><div class=f4>{}{}{}{}{}{}{}</div><button class=blk>บันทึกบทโทรและกติกา</button></form>",
-        area("say0", 0, "ลูกค้าปฏิเสธรับ", &c.say[0], 9), area("say1", 1, "ไปส่งแล้วไม่มีผู้รับ", &c.say[1], 9), area("say2", 2, "พนักงานส่งติดต่อไม่ได้", &c.say[2], 9), area("ask", 3, "ถามเหตุผล", &c.ask, 5), area("offer", 4, "เสนอส่งใหม่อีกครั้ง", &c.offer, 5),
+    let h = format!("<form id=cfg data-form=cfg><div class=flow>{}{}{}</div><h2>ถ้าลูกค้ากดไม่รับ</h2><div class=flow>{}{}</div><p class=m>ใช้ {{ชื่อ}} {{ขนส่ง}} {{เลขท้าย}} {{ยอด}} {{สินค้า}} แทนข้อมูลของแต่ละชิ้น ถ้าไม่ได้สั่ง หรือของเสียหายไม่ตรง ระบบจะส่งเรื่องคืนร้าน เหตุผลอื่นจะย้ำว่าไม่รับตีกลับ ถ้ายังไม่รับจะส่งต่อเจ้าหน้าที่</p><h2>กติกาการโทร</h2><div class=f4>{}{}{}{}{}{}{}</div><button class=blk>บันทึกบทโทรและกติกา</button></form>",
+        area("say0", 0, "ลูกค้าปฏิเสธรับ", &c.say[0], 9), area("say1", 1, "ไปส่งแล้วไม่มีผู้รับ", &c.say[1], 9), area("say2", 2, "พนักงานส่งติดต่อไม่ได้", &c.say[2], 9), area("ask", 3, "ถามเหตุผล", &c.ask, 5), area("offer", 4, "ย้ำว่าไม่รับตีกลับ", &c.offer, 5),
         inp("brand", "ชื่อขนส่งที่ใช้แนะนำตัว", "text", &c.brand), inp("open", "เริ่มโทร", "time", &c.open), inp("close", "หยุดโทร", "time", &c.close), inp("due", "ต้องส่งสำเร็จก่อน", "time", &c.due),
         inp("lines", "โทรพร้อมกัน (สาย)", "'number' min=1 max=10", &c.lines.to_string()), inp("retries", "โทรซ้ำได้อีก (ครั้ง)", "'number' min=0 max=9", &c.retries.to_string()), inp("gap", "เว้นก่อนโทรซ้ำ (นาที)", "'number' min=1 max=600", &c.gap.to_string()));
     a.put("html", "s-form", h)

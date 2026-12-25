@@ -54,6 +54,8 @@ impl Sim {
             // รับหลังได้ฟังข้อเสนอส่งซ้ำ ก็มีเหตุผลเดิมติดมาด้วย
             let asked = o == "back" || (o == "today" && p.fail == "refused" && self.rng.f() < 0.45);
             let why = if !asked { "" } else if o == "today" { *self.rng.pick(&["late", "cash", "cash", "away", "mind"]) } else { *self.rng.pick(&["notmine", "notmine", "wrong", "mind", "mind", "mind", "late", "late", "cash"]) };
+            // เหตุผลที่คืนไม่ได้ ระบบไม่รับตีกลับ แต่ส่งต่อเจ้าหน้าที่
+            let o = if o == "back" && !returnable(why) { "staff" } else { o };
             let ring = match o { "no" => 27.0, "busy" => 5.0, "off" | "bad" => 4.0, _ => 5.0 + self.rng.f() * 13.0 } * 1000.0;
             let talk = if answered(o) { 24.0 + self.rng.f() * 18.0 + if asked { 26.0 } else { 0.0 } } else { 0.0 } * 1000.0;
             self.id += 1;
@@ -76,6 +78,7 @@ mod tests {
         while m.now < 20_000 * DAY + 20 * 60 * MIN { m.step(&mut s, 5000) }
         assert!(s.live.is_empty());
         assert!(s.parcels.iter().all(|p| !matches!(s.stage(p, m.now), Stage::Wait | Stage::Call)));
+        assert!(s.calls.iter().all(|c| c.o != "back" || returnable(&c.r)) && s.calls.iter().any(|c| c.o == "staff" && !c.r.is_empty()));
         assert!(s.hist.values().all(|h| h.n <= s.cfg.retries + 1));
     }
 }
